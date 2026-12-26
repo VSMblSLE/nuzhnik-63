@@ -1,4 +1,4 @@
-<!-- НУЖНИК-63 v0.3 · 26.12.2026 -->
+<!-- НУЖНИК-63 v0.3.1 · 26.12.2026 -->
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -698,6 +698,15 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;padding
 @media(max-width:800px){.category{padding:0 12px 7px}.category select{padding:8px 6px}.category button{padding:8px 9px}.chips button{padding:6px 8px}.tools{padding-top:7px;padding-bottom:7px}.wide .heading{padding:10px 12px}.heading h2{font-size:20px}}
 @media(max-width:355px){.chips button{padding:6px 5px}.category button{font-size:11px}.category select{font-size:12px}}
 
+.place.pick{background:#fff5d5;border:1px solid #e8ba51;padding:13px 10px;border-radius:14px;align-items:center;margin:3px 0 7px}.pick .tile{background:#8c2839;color:#ffe597;border:2px solid #f4c655;border-radius:50%;font:bold 19px Georgia}.place.pick strong{font:bold 21px Georgia}.place.pick .picklabel{color:#822136;font-size:12px;display:block;margin-bottom:4px}.place.pick .rowgrade{color:#5d5c51}
+.pickbanner{background:#812236;color:#fff4d8;border:2px solid #e5b749;border-radius:14px;padding:13px;text-align:center;font:bold 17px Georgia}
+.cin div{background:#842139;color:#fff8e4;font:bold 15px Arial;border:2px solid #ffd364;box-shadow:0 2px 6px #40202d55;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;height:37px}
+.cin div b{color:#ffdc76;font-size:17px}
+.cin div:before,.cin div:after{content:'';position:absolute;left:50%;transform:translateX(-50%);background:#842139;pointer-events:none}
+.cin div:before{top:36px;width:3px;height:101px;box-shadow:0 0 0 1px #fff}
+.cin div:after{top:131px;width:10px;height:10px;border:2px solid #fff;border-radius:100%}
+
+
 </style>
 <header><div class="row"><svg class="logo" width="50" height="54" viewBox="0 0 52 56" aria-label="Коза Зина"><path fill="#c84230" d="M2 3Q26 -2 50 3V31Q50 46 26 55Q2 46 2 31Z"/><g fill="#fff9e8"><path d="M20 20Q8 9 15 5Q12 10 24 15L28 15Q40 10 37 5Q44 9 32 20L45 16Q44 25 36 25L32 39L26 47L20 39L16 25Q8 25 7 16Z"/><path fill="#132f48" d="M17 25L23 27L22 30L19 29ZM35 25L29 27L30 30L33 29ZM22 35H30L26 39Z"/></g></svg><div class="brand">НУЖНИК-63<small>Не терпи - найди</small></div></div><nav></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
 <main><aside><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
@@ -952,6 +961,7 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
       const p=ps[0]
       b.dataset.count=ps.length; if(p.best)b.style.fontSize=ps.length>1?'14px':'21px'
       b.textContent=(p.best?'★':ps.length===1?symbolFor(p):'')+(ps.length>1?ps.length:'')
+      if(p.featured){b.textContent='№1'+(ps.length>1?' · '+ps.length:'');b.style.background='#842139';b.style.color='#ffdf82';b.style.border='2px solid #ffc95e';b.style.width='64px';b.style.borderRadius='14px';b.style.marginLeft='-17px';b.style.zIndex='3'}
       b.setAttribute('aria-label',p.name+(ps.length>1?' · Мест '+ps.length:''))
       b.onclick=()=>ps.length>1?nearby(ps):select(p.id)
     }
@@ -1079,6 +1089,7 @@ window.drawMetro = function drawMetro(container, points, select) {
       add('title',{},group,caption);
       add('rect',{x:-15,y:-21,width:264,height:42,rx:9,fill:'transparent'},group);
       add('circle',{r:7,fill:'white',stroke:color,'stroke-width':3.5},group);
+      if(p.featured){add('circle',{r:14,fill:'#842139',stroke:'#ffd364','stroke-width':2},group);add('text',{x:0,y:5,'text-anchor':'middle',fill:'white'},group,'1')}
       if(p.best){add('circle',{r:13,fill:'#ffcf52',stroke:'#fff','stroke-width':2},group);add('text',{x:0,y:5,'text-anchor':'middle',fill:'#132f48'},group,'★')}
       const lineText = (value,attrs) => {
         const label = add('text',{x:19,...attrs},group,value);
@@ -1092,7 +1103,7 @@ window.drawMetro = function drawMetro(container, points, select) {
         }
         label.textContent=value.slice(0,lo)+'…';
       };
-      lineText((p.closed?'Закрыто · ':'')+titleOf(p),{y:-2,'font-weight':650});
+      lineText((p.featured?'№ 1 · ':'')+(p.closed?'Закрыто · ':'')+titleOf(p),{y:-2,'font-weight':650});
       lineText(detailOf(p),{y:15,'font-size':13,fill:'#50616b'});
       group.onclick = () => select(p.id);
       group.onkeydown = e => {
@@ -1138,6 +1149,7 @@ document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const colors={'Свободно':'#087969','С покупкой':'#a65c08','Клиентам':'#435c9a','Платно':'#c94734','Уточнить':'#546879'}
 
+seed.push({"id": "cin-cin", "name": "Чин Чин", "type": "Ресторан", "address": "Садовая, 251", "lat": 53.1999813, "lon": 50.1159313, "venue": true, "wc": true, "featured": true, "access": "Уточнить", "district": "Самара", "hours": "Уточнить", "source": "https://www.openstreetmap.org/way/296225323", "checked": null, "alias": "бистро cin cin cincin chin chin чин-чин чинчин", "x": 415.45572999999706, "y": 439.04581499999995});
 let category='',pageSize=50,searchTimer
 const kinds={'':'Все места','wc':'Туалет указан','Туалет':'Отдельные WC','Ресторан':'Рестораны','Бар':'Бары','Паб':'Пабы','Ночной клуб':'Ночные клубы','Стрип-клуб':'Стрип-клубы','Кафе':'Кафе','Фастфуд':'Фастфуд','АЗС':'АЗС','Магазин':'Магазины','ТЦ':'Торговые центры','Уличный':'Уличные','Парк':'Парки'}
 const symbols={'Ресторан':'Р','Бар':'Б','Паб':'П','Ночной клуб':'НК','Стрип-клуб':'СК','Кафе':'К','Фастфуд':'Ф','АЗС':'АЗС','ТЦ':'ТЦ','Магазин':'М'}
@@ -1213,7 +1225,7 @@ function all(){return seed.concat(db.queue).map(enrich)}
 const get=id=>{const p=seed.find(p=>p.id===id)||db.queue.find(p=>p.id===id);return p&&enrich(p)}
 const reason=p=>p.best?'Бесплатно'+(p.mgn?' · Доступно МГН':''):''
 const usable=p=>!p.closed&&p.open!==false
-const byBest=(a,b)=>Number(b.best)-Number(a.best)||Number(usable(b))-Number(usable(a))||Number(known(b))-Number(known(a))||dist(a)-dist(b)||a.id.localeCompare(b.id)
+const byBest=(a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(usable(b))-Number(usable(a))||Number(known(b))-Number(known(a))||dist(a)-dist(b)||a.id.localeCompare(b.id)
 function compare(a,b){
  if(sort.selectedIndex===3)return b.score-a.score||byBest(a,b)
  if(sort.selectedIndex===4)return b.personal-a.personal||byBest(a,b)
@@ -1223,7 +1235,7 @@ function compare(a,b){
 }
 function test(p,k){return k==='free'?p.access==='Свободно':k==='open'?p.open===true&&!p.closed:k==='night'?p.hours==='24/7':!!p[k]}
 const normalized=value=>value.toLowerCase().replaceAll('ё','е').trim()
-function matches(p){return inCategory(p)&&normalized(p.name+' '+p.address+' '+p.type).includes(normalized(query.value))&&Object.keys(filters).every(k=>!filters[k]||test(p,k))}
+function matches(p){return inCategory(p)&&normalized(p.name+' '+p.address+' '+p.type+' '+(p.alias||'')).includes(normalized(query.value))&&Object.keys(filters).every(k=>!filters[k]||test(p,k))}
 function switchTo(i){mode=i;placing=null;render()}
 function reset(){category='';filters={};query.value='';view=null;render()}
 function state(p){
@@ -1233,7 +1245,7 @@ function state(p){
 }
 function toggle(k){filters[k]=!filters[k];view=null;render()}
 function row(p){
- return `<button class="place ${p.best?'topplace':''}" onclick="card('${p.id}')"><span class="tile">${p.best?'★':p.closed?'×':p.venue?symbols[p.type]:icon('wc')}</span><span class="grow"><strong>${esc(p.name)}</strong><small>${p.venue?p.type+" · ":""}${me?distance(p)+' по прямой · ':''}${p.mgn?'Доступно МГН':esc(p.address)}</small><span class="row meta">${state(p)} ${esc(shortHours(p))}</span><small class="rowgrade">Данные ${p.score}/5${p.personal?' · Моя оценка '+p.personal+'/5':''}</small></span><span class="love">${p.fav?'♥':'›'}</span></button>`
+ return `<button class="place ${p.featured?'pick ':''}${p.best?'topplace':''}" onclick="card('${p.id}')"><span class="tile">${p.featured?'№1':p.best?'★':p.closed?'×':p.venue?symbols[p.type]:icon('wc')}</span><span class="grow">${p.featured?'<b class="picklabel">Лучшее место · Выбор редакции</b>':''}<strong>${esc(p.name)}</strong><small> ${p.featured?'Бистро · ':p.venue?p.type+" · ":""}${me?distance(p)+' по прямой · ':''}${p.mgn?'Доступно МГН':esc(p.address)}</small><span class="row meta">${state(p)} ${esc(shortHours(p))}</span><small class="rowgrade">Данные ${p.score}/5${p.personal?' · Моя оценка '+p.personal+'/5':''}</small></span><span class="love">${p.fav?'♥':'›'}</span></button>`
 }
 function render(){
  clearTimeout(searchTimer)
@@ -1353,7 +1365,7 @@ function show(title,html){
 }
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
 function legend(){
- show('Как читать карту',`<section>★ Лучшие по условиям входа. В OpenStreetMap указан бесплатный вход. Если место закрыто по графику или вашей отметке, звезду убираем.</section><p>Крупные звёзды в начале списка отсортированы по расстоянию. Балл данных учитывает пять признаков. Расчёт можно посмотреть в карточке. Оценки посещений хранятся на устройстве. Заведения без отметки WC требуют уточнения. Р, Б, П, НК, СК, К и Ф обозначают ресторан, бар, паб, ночной клуб, стрип-клуб, кафе и фастфуд.</p><p>♥ Ваше избранное<br>WC Стоимость неизвестна<br>₽ Платный вход<br>0 ₽ Бесплатно по личной метке<br>Чек Вход с покупкой<br>Кл. Только для клиентов<br>× Закрыто сегодня по вашей отметке<br>Число на группе показывает, сколько мест внутри. Кнопка «Все» покажет весь город.</p><small>Данные OpenStreetMap от 26.12.2026. Время Самары. Фильтр «По графику» показывает только места с известными часами, открытые сейчас по расписанию.</small>`)
+ show('Как читать карту',`<section>★ Лучшие по условиям входа. В OpenStreetMap указан бесплатный вход. Если место закрыто по графику или вашей отметке, звезду убираем.</section><p>№ 1 обозначает выбор редакции. Бесплатный вход в это заведение не подтверждён. Крупные звёзды в начале списка отсортированы по расстоянию. Балл данных учитывает пять признаков. Расчёт можно посмотреть в карточке. Оценки посещений хранятся на устройстве. Заведения без отметки WC требуют уточнения. Р, Б, П, НК, СК, К и Ф обозначают ресторан, бар, паб, ночной клуб, стрип-клуб, кафе и фастфуд.</p><p>♥ Ваше избранное<br>WC Стоимость неизвестна<br>₽ Платный вход<br>0 ₽ Бесплатно по личной метке<br>Чек Вход с покупкой<br>Кл. Только для клиентов<br>× Закрыто сегодня по вашей отметке<br>Число на группе показывает, сколько мест внутри. Кнопка «Все» покажет весь город.</p><small>Данные OpenStreetMap от 26.12.2026. Время Самары. Фильтр «По графику» показывает только места с известными часами, открытые сейчас по расписанию.</small>`)
 }
 function filterForm(){
  show('Фильтры','<small>Только места с указанными свойствами. Время Самары. «По графику» показывает открытые сейчас по расписанию.</small><form class="stack">'+Object.keys(fields).map(k=>{
@@ -1363,7 +1375,7 @@ function filterForm(){
  modal.querySelector('form').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target).keys()].map(k=>[k,true]));modal.close();view=null;render()}
 }
 function menu(){
- show('НУЖНИК-63 · v0.3',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
+ show('НУЖНИК-63 · v0.3.1',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
 }
 function library(){
  const rows=ids=>ids.map(get).filter(Boolean).map(row).join('')
@@ -1395,8 +1407,8 @@ function card(id,remember=true){
  if(remember){db.recent=[id,...db.recent.filter(x=>x!==id)].slice(0,6);save()}
  const features=['mgn','paper','soap','dryer','baby'].filter(k=>p[k]).map(k=>fields[k]),local=id.startsWith('user-')
  const status=p.closed?'Закрыто по вашей отметке до конца дня':p.open===null?(p.hours==='Уточнить'?'Часы неизвестны':'Сверьте график'):p.open?'Открыто по графику':'Закрыто по графику'
- show(p.name,`${p.best?'<div class="bestnote">★ Лучшие · '+reason(p)+'</div>':''}
- ${p.venue?'<div class="venueinfo"><b>'+p.type+'</b> · '+(p.wc?'Туалет указан в OSM. Условия входа уточните.':'Наличие туалета и условия входа неизвестны. Уточните у персонала.')+'</div>':''}
+ show(p.name,`${p.featured?'<div class="pickbanner">№ 1 · Лучшее место по выбору редакции</div>':''}${p.best?'<div class="bestnote">★ Лучшие · '+reason(p)+'</div>':''}
+ ${p.featured?'<div class="venueinfo">Бистро · Туалет указан в <a target="_blank" rel="noopener" href="https://yandex.com/maps/org/chin_chin_bistro/65779248569/">карточке заведения</a>. Уточните у персонала, можно ли зайти без заказа.</div>':p.venue?'<div class="venueinfo"><b>'+p.type+'</b> · '+(p.wc?'Туалет указан в OSM. Условия входа уточните.':'Наличие туалета и условия входа неизвестны. Уточните у персонала.')+'</div>':''}
  <p>${esc(p.address)}${me?' · '+distance(p)+' по прямой':''}</p>
  <section>${state(p)} &nbsp; ${p.hours==='Уточнить'?'':esc(hoursText(p))+' · '}${status}<br>${features.join(' · ')||(p.limited?'Доступ для МГН ограничен':'Удобства не указаны')}${p.checked?'<br>Проверка в OSM · '+p.checked:''}</section>
  ${p.note?'<a target="_blank" rel="noopener" href="https://samara.mk.ru/social/2026/11/19/obshhestvennye-tualety-samary-gde-nayti-i-v-kakom-sostoyanii-nakhodyatsya.html">'+p.note+'</a>':''}
@@ -1405,7 +1417,7 @@ function card(id,remember=true){
  ${rateHTML(p)}
  ${!local&&p.venue?`<a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/51/samara/?ll=${p.lon}%2C${p.lat}&z=17&text=${encodeURIComponent(p.name+' Самара')}">Искать отзывы в Яндекс Картах ↗</a>`:''}
  ${!local&&location.protocol==='https:'?`<button id="share" onclick="sharePlace('${id}')">Поделиться местом</button>`:''}
- <small>${local?'Народная метка на этом устройстве':'Источник '+[p.source,...(p.extra||[])].map((s,i)=>'<a target="_blank" rel="noopener" href="'+s+'">OpenStreetMap '+(i+1)+'</a>').join(', ')}</small>
+ <small>${local?'Народная метка на этом устройстве':p.featured?'<a target="_blank" rel="noopener" href="https://tomesto.ru/samara/places/cin-cin-sadovaya">Чин Чин Бистро</a> · <a target="_blank" rel="noopener" href="'+p.source+'">Здание в OpenStreetMap</a>':'Источник '+[p.source,...(p.extra||[])].map((s,i)=>'<a target="_blank" rel="noopener" href="'+s+'">OpenStreetMap '+(i+1)+'</a>').join(', ')}</small>
  <div class="row"><button class="grow" onclick="mark('${id}',false)">Работает</button><button class="grow" onclick="mark('${id}',true)">Закрыто</button></div>
  ${p.localDate?`<button onclick="mark('${id}',null)">Снять отметку от ${p.localDate}</button>`:''}
  <small>${storageOK?'Отметки видны только на этом устройстве. Статус закрытия действует до полуночи по Самаре.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
@@ -1453,7 +1465,13 @@ function scheme(){
  function markers(){
  group.clearLayers()
  const clusters=[],cells=new Map()
- for(const p of [...points].sort((a,b)=>Number(b.best)-Number(a.best)||Number(b.fav)-Number(a.fav)||byBest(a,b))){
+ for(const p of [...points].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(b.fav)-Number(a.fav)||byBest(a,b))){
+ if(p.featured){
+ const badge=L.divIcon({className:'cin',iconSize:[130,37],iconAnchor:[65,138],html:'<div data-count="1"><b>№ 1</b> Чин Чин</div>'})
+ const special=L.marker([p.lat,p.lon],{icon:badge,title:'Чин Чин · Лучшее место по выбору редакции',zIndexOffset:2000}).addTo(group)
+ special.on('click',()=>card(p.id))
+ continue
+ }
  const pt=m.latLngToLayerPoint([p.lat,p.lon]),r=p.best?25:p.fav?24:20,x=Math.floor(pt.x/50),y=Math.floor(pt.y/50)
  let c
  for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++){
