@@ -1,8 +1,13 @@
-<!-- НУЖНИК-63 v0.4 · 26.12.2026 -->
+<!-- НУЖНИК-63 v0.5 · 26.12.2026 -->
 <!doctype html>
 <html lang="ru">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#020304"><title>НУЖНИК-63 | Самара</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020304"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Нужник-63">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<title>НУЖНИК-63 | Самара</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -821,15 +826,141 @@ header{position:relative;isolation:isolate}
 @media(max-width:600px) and (orientation:landscape) and (max-height:500px){header .wordmark{display:none}header{gap:4px}aside{width:47%}.category{padding:0 6px 6px}.category button{font-size:10px;padding:2px}.tools{padding:5px 6px}.chips{gap:3px;padding:0 6px 4px}.chips button{font-size:10px;padding:6px 2px}.notice{padding:1px 6px}.notice span{display:none}.maptools{left:4px;max-width:calc(100% - 8px)}.maptools button{padding:0 3px;min-width:28px;font-size:10px}.maptools button:nth-last-child(-n+2){width:34px}}
 
 
+#mobileKinds,.grip,#instant{display:none}
+@media (max-width:800px),(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--tabs:60px;--pad:14px;--rail:100%}
+html{height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#030507}
+body{height:100vh;height:100dvh;overflow:hidden;padding:var(--top) var(--right) calc(var(--tabs) + var(--bottom)) var(--left);overscroll-behavior:none}
+main{flex-direction:column;isolation:isolate}aside{width:100%;border:0;position:relative;box-shadow:none;background:#070a0e}
+header{height:54px;padding:0 var(--pad);flex:none;gap:6px;flex-wrap:nowrap;position:relative;overflow:visible}
+header .wordmark{display:block;width:clamp(132px,40vw,171px)}header .row{gap:4px}header .sq,.saved,.add{width:44px;height:44px;padding:0;font-size:21px;letter-spacing:0}header .saved{width:auto;min-width:44px;font-size:18px;white-space:nowrap;gap:0}.add{border-radius:50%;font-size:23px;background:#ffffff16;border:1px solid #ffffff47;color:#fff}.add span,.saved span,.horizon{display:none}
+header #tabs{position:fixed;inset:auto var(--right) 0 var(--left);width:auto;height:calc(var(--tabs) + var(--bottom));display:flex;gap:0;align-items:stretch;background:#080b0f;padding:0 6px var(--bottom);border-top:1px solid #303741;border-radius:0;margin:0;box-shadow:0 -4px 20px #0002}
+#tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:500 11px/1.1 var(--type);letter-spacing:.1px;padding:0;text-transform:none;color:#a6b0bd;white-space:nowrap}
+#tabs button.on{color:white}#tabs button:after{top:0;bottom:auto;left:25%;right:25%;height:2px}
+#tabs button .ico{display:block;width:21px;height:21px}#tabs button .ico path{stroke-width:1.55}
+#tabs button.on .ico path{stroke-width:2}
+.tools{padding:7px var(--pad) 0;gap:9px}
+.tools .search,.tools .sq{height:44px;border-radius:11px;background:#131820;border-color:#323b47}
+.tools .sq{width:44px;flex:none}.tools .sq.on{background:#e8eff9;color:black}
+.search input{font-size:16px;min-height:42px;width:100%;padding:0}.search input::placeholder{font-size:15px}
+.tools .sq .ico{width:21px;height:21px}
+.category{display:none}.chips{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;padding:5px var(--pad) 6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:var(--pad);border-bottom:1px solid var(--edge)}
+.chips::-webkit-scrollbar{display:none}.chips button,.chips #mobileKinds{min-height:44px;display:inline-flex;flex:none;white-space:nowrap;font-size:13px;font-weight:500;line-height:1.2;padding:0 12px;border-radius:22px;background:#11161d;color:#eef3f8;border-color:#333e4b}
+.chips #mobileKinds{gap:6px}.chips #mobileKinds .ico{height:14px;width:14px}
+.chips button.on,.chips #mobileKinds.on{background:#edf3f9;color:#070b0e}
+.chips button.mobileWC{color:#a7e4ff;border-color:#416176;background:#101e29}
+.chips button.mobileWC.on{background:#b3e4ff;color:#081219}
+.notice,.wide .notice{display:none}.heading,#list{display:none}.wide .heading{display:flex;padding:7px var(--pad)}.wide #list{display:block;padding:0 var(--pad) 20px;overscroll-behavior:contain}
+.wide aside{height:100%}.wide .place{height:auto}.wide .heading h2{font-size:18px}#sort{font-size:16px;max-width:57%;min-height:44px}
+.wide #stage{display:none}.wide .place .rowgrade,.place .rowgrade{font-size:12px}
+#stage{min-height:0;flex:1;isolation:isolate}
+.maptools{display:contents}
+.maptools button,.maptools button+button,.maptools button:nth-last-child(-n+2){position:absolute;z-index:810;border:1px solid #ffffff42;display:flex;justify-content:center;align-items:center;min-height:44px;height:46px;min-width:46px;border-radius:24px;padding:0;font-size:14px;letter-spacing:0;text-transform:none;box-shadow:0 3px 14px #0007;background:#0b0f15f7;color:#fff}
+.maptools button:first-child{bottom:29px;left:var(--pad);padding:0 17px;background:#fff;color:#080b10;gap:8px;font-size:15px}
+.maptools button:first-child .ico{width:19px;height:19px}
+#fit{bottom:29px;left:calc(var(--pad) + 115px);padding:0 13px;font-size:13px}
+.maptools button:nth-child(3){top:12px;right:var(--pad);font-size:18px}
+.maptools button:nth-child(4),.maptools button:nth-child(5){right:var(--pad);bottom:29px;font-size:22px;font-weight:400;border-radius:0 0 23px 23px}
+.maptools button:nth-child(5){bottom:74px;border-radius:23px 23px 0 0}
+#trip{bottom:90px}#toast{bottom:calc(var(--bottom) + 134px);max-width:94%;text-align:center}
+.marker div{border-width:1.5px}
+.leaflet-control-attribution.leaflet-control{font-size:11px;padding:2px 6px}
+#modal{position:fixed;inset:auto var(--right) var(--kb,0px) var(--left);width:calc(100% - var(--right) - var(--left));max-width:100%;max-height:min(calc(100dvh - var(--top) - 12px),calc(var(--visible,100dvh) - 10px));padding:0 18px calc(18px + var(--bottom));margin:0 auto;border:1px solid #3b4655;border-bottom:0;border-radius:23px 23px 0 0;background:#0d1118;overscroll-behavior:contain;scroll-padding-top:85px;-webkit-overflow-scrolling:touch}
+#modal::backdrop{background:#0007;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#modal .sheethead{position:sticky;top:0;z-index:5;display:flex;padding:20px 0 9px;justify-content:space-between;align-items:center;background:#0d1118;box-shadow:0 1px #303948}
+#modal .sheethead:before,#modal .sheethead:after{content:'';position:absolute;top:15px;bottom:0;width:18px;background:inherit}
+#modal .sheethead:before{left:-18px}#modal .sheethead:after{right:-18px}
+#modal .grip{display:flex;position:absolute;top:0;left:0;right:0;height:24px;align-items:center;justify-content:center;touch-action:none}
+#modal .grip:before{content:'';height:4px;width:40px;background:#687381;border-radius:2px}
+#modal .sheethead h2{font:600 21px/1.22 var(--type);max-height:3.66em;overflow:auto}
+#modal .sheethead .sq{height:44px;width:44px;flex:none;border-radius:50%;background:#1b222d}
+#modal .stack{margin-top:13px;gap:12px}#modal button,#modal .route,#modal select,#modal input:not([type=checkbox]){min-height:44px;border-radius:11px}
+#modal input,#modal select{font-size:16px;min-width:0}#modal select{flex:1}
+#modal .stack label,#modal summary{min-height:44px;align-content:center}
+#modal .stack label{gap:12px}#modal .stack input[type=checkbox]{width:22px;height:22px}
+#modal .stack form{gap:8px}#modal .stack section,#modal .venueinfo,#modal .pickbanner,#modal .bestnote{border-radius:12px;padding:12px;font-size:14px}
+#modal .route{font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#modal .place{border-radius:0}#modal .pick{border-radius:12px}
+#modal .rating{padding:0 12px;border-radius:11px}#modal .rating[open]{padding-bottom:12px}
+#modal .votes button{min-width:0;padding:0}
+#modal .kindList{display:grid;gap:6px}#modal .kindList button{padding:11px 15px;justify-content:space-between}
+#modal .kindList button[aria-pressed=true]{background:white;color:black}
+#modal .kindList button[aria-pressed=true] small{color:#3d4856}
+#modal #applyFilters{position:sticky;bottom:0;box-shadow:0 10px 0 10px #0d1118;z-index:1}
+#instant:not([hidden]){display:block;position:absolute;left:var(--pad);right:var(--pad);top:55px;max-height:calc(var(--visible,100dvh) - 130px - var(--top));overflow:auto;z-index:12;background:#111720;border:1px solid #435163;border-radius:12px;box-shadow:0 8px 26px #000a}
+#instant button{display:block;border:0;border-bottom:1px solid var(--edge);text-align:left;width:100%;padding:12px;overflow-wrap:anywhere;min-height:48px}
+#instant button small{margin-top:4px;font-weight:400}
+body.typing.keyboard #tabs{display:none}
+body.typing.keyboard{padding-bottom:var(--bottom)}
+.n63metro .n63jump button{min-height:44px!important}
+}
+@media(max-width:365px){:root{--pad:10px}header .wordmark{width:126px}.maptools button:first-child{padding:0 14px}#fit{left:116px}#modal{padding-inline:13px}#modal .stack .row>button{padding:9px 8px;font-size:14px}}
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+:root{--rail:clamp(252px,36vw,334px);--pad:10px;--tabs:54px}
+body{padding-bottom:var(--bottom)}main{flex-direction:row;position:static;isolation:auto}
+header{height:48px;width:var(--rail);background:#040609}header .wordmark{display:block;width:clamp(100px,16vw,144px)}header .row{gap:0}header .saved{font-size:15px}header #tabs{width:var(--rail);right:auto;padding-inline:0}
+aside{width:var(--rail);padding-bottom:var(--tabs)}
+#stage{position:absolute;left:calc(var(--rail) + var(--left));top:var(--top);bottom:var(--bottom);right:var(--right)}
+.wide aside{width:100%;padding-bottom:var(--tabs)}.wide #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 10px}
+#modal{max-width:540px}#instant:not([hidden]){max-height:calc(var(--visible,100dvh) - 108px)}
+.maptools button:nth-child(3){top:6px}
+#fit{padding-inline:8px}
+}
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape) and (max-width:665px){
+header .wordmark{width:94px}.maptools button:first-child{padding-inline:9px}#fit{left:101px}.maptools button:nth-child(3){display:none}
+}
+
+#stage.choosing .leaflet-marker-pane{pointer-events:none;opacity:.22}
+#stage.choosing .leaflet-marker-pane *{pointer-events:none!important}
+#stage.choosing .leaflet-container{cursor:crosshair}
+@media (max-width:800px),(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+ #modal .visitMore>summary{display:flex;align-items:center;justify-content:space-between;color:#c9d8e9;cursor:pointer;font-size:15px}
+ #modal .visitMore>summary::-webkit-details-marker{display:none}
+ #modal .visitMore>summary:after{content:'＋';font-size:20px}
+ #modal .visitMore[open]>summary:after{content:'−'}
+ #modal .visitMore .stack{margin-top:5px}
+ #modal .sheethead .sq:focus:not(:focus-visible){outline:0}
+ #modal .sheethead .sq:focus-visible{outline-offset:-3px}
+ #modal .stack .route{gap:7px}
+ #modal .route svg{width:18px;height:18px;flex:none}
+ #modal .stack{gap:10px}
+ #modal .stack .pickbanner,#modal .stack .bestnote{padding:9px}
+ #modal .venueinfo{font-size:14px}
+ #modal .stack .shareSmall{padding:0;width:44px;flex:none}
+ #modal .stack .shareSmall .ico{width:19px}
+ #modal .stack .cardActions{gap:6px;flex-wrap:wrap}
+ #modal .stack .cardActions button{font-size:14px;padding:10px}
+ #modal .stack .cardActions #fav{flex:1}
+ #modal .stack .cardActions #share{padding:0;min-width:44px}
+ #modal .stack .cardActions #share.done{width:100%;font-size:13px}
+ #trip{top:12px;bottom:auto;width:max-content;max-width:calc(100% - 22px);border-radius:12px;gap:12px}
+ #trip button{min-height:44px}
+ .choosing .maptools button:nth-child(3){display:none}
+ #stage.choosing .leaflet-marker-pane{display:none}
+}
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+ main:not(.wide) .heading{display:flex;padding:5px 9px}
+ main:not(.wide) .heading h2{font-size:15px}
+ main:not(.wide) #list{display:block;padding:0 10px 20px}
+ main:not(.wide) #sort{min-height:34px;font-size:14px}
+ main:not(.wide) .place{padding:10px 6px;align-items:flex-start;height:auto}
+ main:not(.wide) .place .tile{height:31px;width:31px;font-size:14px}
+ main:not(.wide) .place .rowgrade{display:none}
+ #stage{overflow:hidden}
+}
+@media(max-width:800px) and (min-height:521px){#modal .sheethead{padding-top:18px}}
+
+
+
 </style>
 <header><canvas id="mobileSky" width="900" height="160" aria-hidden="true"></canvas>
 <svg class="wordmark" viewBox="0 0 242 40" role="img" aria-label="НУЖНИК-63">
 <g transform="translate(6 13) skewX(-11)" stroke="white" fill="none" stroke-width="3.6" stroke-linejoin="bevel">
 <path d="M0 0v16M0 8h19M19 0v16M25 0l8 9h12M46 0v11q0 4-5 4H26M52 0l9 8-9 8M61 8h15M69 0v16M86 0L76 8l10 8M92 0v16M92 8h18M110 0v16M117 0v15l19-14v15M143 0v16M143 8h10l10 8M171 8h10M206 1h-13q-5 0-5 5v5q0 4 5 4h9q5 0 5-4t-5-4h-13M213 1h13q5 0 5 3.5T226 8h-9 9q5 0 5 3.5t-5 3.5h-13"/>
-</g><path fill="white" d="M146 23Q173 3 227 3Q181 5 156 22Z"/></svg><nav></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
-<main><aside><div class="horizon"><canvas aria-hidden="true" id="sky"></canvas><h1>Самара</h1><small><time id="clock"></time> · UTC+4</small></div><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
+</g><path fill="white" d="M146 23Q173 3 227 3Q181 5 156 22Z"/></svg><nav id="tabs" aria-label="Режим карты"></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
+<main><aside><div class="horizon"><canvas aria-hidden="true" id="sky"></canvas><h1>Самара</h1><small><time id="clock"></time> · UTC+4</small></div><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div id="instant" hidden></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
 <div id="stage"><div id="map"></div><div id="badge"></div><div id="trip" hidden></div></div></main>
-<dialog id="modal"></dialog><div id="toast" hidden></div>
+<dialog id="modal" aria-labelledby="sheetTitle"></dialog><div id="toast" hidden></div>
 <script>/*BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
@@ -879,11 +1010,14 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
     canvas:active{cursor:grabbing}
     button,output{background:#0b1016;border:0;box-shadow:0 2px 6px #18394a32;border-radius:2px;border:1px solid #516274;padding:7px;cursor:pointer}
     nav{position:absolute;top:15px;right:13px;display:grid;gap:5px}
-    nav button{width:42px;height:42px;font-size:19px}
+    nav button{width:44px;height:44px;font-size:19px}
     button:hover{background:#283441}
     output{position:absolute;bottom:10px;left:10px;font-size:11px;cursor:default}
     .pin{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid white;padding:0;
       color:white;box-shadow:0 2px 4px #14344055;background:var(--ink);font-weight:800}
+    .pin:after{content:'';position:absolute;inset:-7px}
+    .pin:hover:after,.pin:focus-visible:after{inset:auto}
+    @media(pointer:coarse){.pin:hover:after,.pin:focus-visible:after{content:''!important;inset:-7px!important;transform:none!important;padding:0!important;background:none!important;width:auto!important}}
     .pin:before{content:'';position:absolute;top:26px;left:8px;border:5px solid transparent;border-top:8px solid var(--ink)}
     .pin:hover,.pin:focus-visible{z-index:5;outline:3px solid #fff}
     .pin:hover:after,.pin:focus-visible:after{content:attr(aria-label);position:absolute;bottom:35px;left:50%;
@@ -1032,7 +1166,7 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
   function paint(){
     frame=0
     W=host.clientWidth;H=host.clientHeight
-    if(!W||!H)return
+    if(!W||H<=55)return
     const ratio=Math.min(2,window.devicePixelRatio||1)
     if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)
@@ -1115,15 +1249,27 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
     if(['+','=','-'].includes(e.key))magnify(e.key==='-'?.8:1.25)
   }
   canvas.oncontextmenu=e=>e.preventDefault()
-  let drag
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e}
-  canvas.onpointermove=e=>{
-    if(!drag||drag.pointerId!==e.pointerId)return
-    if(e.buttons===2||e.shiftKey){angle+=(e.clientX-drag.clientX)*.006;refresh()}
-    else pan(e.clientX-drag.clientX,e.clientY-drag.clientY)
-    drag=e
+  const touches=new Map()
+  function gesture(){
+    const [a,b]=[...touches.values()]
+    return b?{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}:{x:a.clientX,y:a.clientY,d:0}
   }
-  canvas.onlostpointercapture=()=>drag=null
+  canvas.onpointerdown=e=>{if(touches.size<2){canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,e)}}
+  canvas.onpointermove=e=>{
+    if(!touches.has(e.pointerId)||H<=55)return
+    const a=gesture()
+    touches.set(e.pointerId,e)
+    const b=gesture()
+    if(touches.size===2&&a.d>4&&b.d>4){
+     const prev=zoom,box=canvas.getBoundingClientRect()
+     magnify(b.d/a.d)
+     const ratio=zoom/prev
+     scale=Math.min(W/1040,(H-55)/625)*zoom
+     pan(b.x-a.x+(1-ratio)*(a.x-box.left-W/2),b.y-a.y+(1-ratio)*(a.y-box.top-H*.49))
+    }else if(e.buttons===2||e.shiftKey){angle+=(b.x-a.x)*.006;refresh()}
+    else pan(b.x-a.x,b.y-a.y)
+  }
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>touches.delete(e.pointerId)
   const observer=new ResizeObserver(refresh)
   observer.observe(host)
   paint()
@@ -1377,8 +1523,9 @@ function render(){
  $('#wconly').setAttribute('aria-pressed',category==='wc')
  points=all().filter(matches).sort(compare)
  $('main').className=mode===3?'wide':''
- $('nav').innerHTML=modes.map((s,i)=>`<button onclick="switchTo(${i})" aria-pressed="${mode===i}" class="${mode===i?'on':''}">${icon(['map','city','metro','list'][i])}${s}</button>`).join('')
+ $('#tabs').innerHTML=(phoneMode.matches?[0,3,1,2]:[0,1,2,3]).map(i=>`<button onclick="switchTo(${i})" aria-pressed="${mode===i}" class="${mode===i?'on':''}">${icon(['map','city','metro','list'][i])}${modes[i]}</button>`).join('')
  $('.chips').innerHTML=['free','open','mgn'].map(k=>`<button aria-pressed="${!!filters[k]}" class="${filters[k]?'on':''}" onclick="toggle('${k}')">${fields[k]}</button>`).join('')
+ mobileFilters();suggest()
  const selected=Object.keys(filters).filter(k=>filters[k])
  $('#filters').classList.toggle('on',!!selected.length)
  $('.notice').innerHTML=selected.length?`<span>${selected.map(k=>fields[k]).join(' · ')}</span><button onclick="reset()">Сбросить</button>`:`<button onclick="legend()">★ Лучшие · Бесплатный вход ⓘ</button><span>Самара</span>`
@@ -1388,6 +1535,7 @@ function render(){
  if(list.dataset.selection!==selectionKey){pageSize=50;list.scrollTop=0;list.dataset.selection=selectionKey}
  drawRows()
  $('#badge').textContent=['Самара','Условная 3D-схема','Схема','Список'][mode]
+ $('#stage').classList.toggle('choosing',!!placing)
  $('#trip').hidden=!placing
  if(placing)$('#trip').innerHTML='Укажите место на карте<button onclick="switchTo(mode)">Отмена</button>'
  if(reuse)leaf.refreshPoints();else if(mode===0)cleanup=scheme()
@@ -1480,8 +1628,10 @@ function importQueue(){
 
 
 function show(title,html){
- modal.innerHTML='<div class="row"><h2 class="grow" style="overflow-wrap:anywhere">'+esc(title)+'</h2><button class="sq" aria-label="Закрыть" onclick="modal.close()">'+icon('close')+'</button></div><div class="stack">'+html+'</div>'
+ delete modal.dataset.place
+ modal.innerHTML='<div class="row sheethead"><span class="grip" aria-hidden="true"></span><h2 id="sheetTitle" class="grow" style="overflow-wrap:anywhere">'+esc(title)+'</h2><button class="sq" aria-label="Закрыть" onclick="modal.close()">'+icon('close')+'</button></div><div class="stack">'+html+'</div>'
  if(!modal.open)modal.showModal()
+ if(phoneMode.matches&&modal.querySelector('#newPlace'))modal.querySelector('.sq').focus({preventScroll:true})
  modal.scrollTop=0
 }
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
@@ -1492,11 +1642,11 @@ function filterForm(){
  show('Фильтры','<small>Только места с указанными свойствами. Время Самары. «По графику» показывает открытые сейчас по расписанию.</small><form class="stack">'+Object.keys(fields).map(k=>{
  const n=all().filter(p=>inCategory(p)&&test(p,k)).length
  return '<label><input type="checkbox" name="'+k+'" '+(filters[k]?'checked':n?'':'disabled')+'>'+fields[k]+' <small>'+(n||'нет совпадений')+'</small></label>'
- }).join('')+'<button class="primary">Показать места</button><button type="button" onclick="modal.close();reset()">Сбросить всё</button></form>')
+ }).join('')+'<button id="applyFilters" class="primary">Показать места</button><button type="button" onclick="modal.close();reset()">Сбросить всё</button></form>')
  modal.querySelector('form').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target).keys()].map(k=>[k,true]));modal.close();view=null;render()}
 }
 function menu(){
- show('НУЖНИК-63 · v0.4',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
+ show('НУЖНИК-63 · v0.5',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
 }
 function library(){
  const rows=ids=>ids.map(get).filter(Boolean).map(row).join('')
@@ -1519,10 +1669,14 @@ async function sharePlace(id){
  try{
  if(navigator.share){await navigator.share({title:get(id).name,url});return}
  await navigator.clipboard.writeText(url)
- $('#share').textContent='Ссылка скопирована'
+ if($('#share')){$('#share').classList.add('done');$('#share').textContent='Ссылка скопирована'}
  }catch(e){if(e.name!=='AbortError'&&$('#share'))$('#share').outerHTML='<input readonly onclick="this.select()" value="'+esc(url)+'">'}
 }
 function card(id,remember=true){
+ const keep=modal.open&&modal.dataset.place===id
+ const moreOpen=keep&&modal.querySelector('.visitMore')?.open
+ const wasOpen=keep&&modal.querySelector('.rating')?.open,scroll=keep?modal.scrollTop:0
+ const focused=keep&&document.activeElement?.id
  const p=get(id)
  if(!p)return
  if(remember){db.recent=[id,...db.recent.filter(x=>x!==id)].slice(0,6);save()}
@@ -1533,7 +1687,7 @@ function card(id,remember=true){
  <p>${esc(p.address)}${me?' · '+distance(p)+' по прямой':''}</p>
  <section>${state(p)} &nbsp; ${p.hours==='Уточнить'?'':esc(hoursText(p))+' · '}${status}<br>${features.join(' · ')||(p.limited?'Доступ для МГН ограничен':'Удобства не указаны')}${p.checked?'<br>Проверка в OSM · '+p.checked:''}</section>
  ${p.note?'<a target="_blank" rel="noopener" href="https://samara.mk.ru/social/2026/11/19/obshhestvennye-tualety-samary-gde-nayti-i-v-kakom-sostoyanii-nakhodyatsya.html">'+p.note+'</a>':''}
- <a class="route" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?rtext=%7E${p.lat}%2C${p.lon}&rtt=pd">Пешком в Яндекс Картах ↗</a>
+ <a class="route" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?rtext=%7E${p.lat}%2C${p.lon}&rtt=pd">Пешком в Яндекс Картах <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
  <div class="row"><button id="fav" class="grow" aria-pressed="${p.fav}" onclick="favorite('${id}')">${p.fav?'♥ Убрать':'♡ В избранное'}</button><button onclick="centerOn('${id}')">На карте</button></div>
  ${rateHTML(p)}
  ${!local&&p.venue?`<a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/51/samara/?ll=${p.lon}%2C${p.lat}&z=17&text=${encodeURIComponent(p.name+' Самара')}">Искать отзывы в Яндекс Картах ↗</a>`:''}
@@ -1542,6 +1696,29 @@ function card(id,remember=true){
  <div class="row"><button class="grow" onclick="mark('${id}',false)">Работает</button><button class="grow" onclick="mark('${id}',true)">Закрыто</button></div>
  ${p.localDate?`<button onclick="mark('${id}',null)">Снять отметку от ${p.localDate}</button>`:''}
  <small>${storageOK?'Отметки видны только на этом устройстве. Статус закрытия действует до полуночи по Самаре.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
+ modal.dataset.place=id
+ if(phoneMode.matches){
+ const stack=modal.querySelector('.stack'),actions=stack.querySelector('#fav').parentElement
+ actions.classList.add('cardActions')
+ const share=stack.querySelector('#share')
+ if(share){
+  share.className='shareSmall'
+  share.setAttribute('aria-label','Поделиться местом')
+  share.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg>'
+  actions.append(share)
+ }
+ const extra=document.createElement('details')
+ extra.className='visitMore'
+ extra.innerHTML='<summary>Оценить и посмотреть подробности</summary><div class="stack"></div>'
+ while(actions.nextSibling)extra.lastChild.append(actions.nextSibling)
+ stack.append(extra)
+ extra.open=!!moreOpen
+ extra.addEventListener('toggle',()=>{if(extra.open&&!moreOpen)requestAnimationFrame(()=>{if(extra.isConnected)modal.scrollTop=Math.max(0,extra.offsetTop-85)})})
+ }
+ if(wasOpen)modal.querySelector('.rating').open=true
+ if(focused&&document.getElementById(focused))document.getElementById(focused).focus({preventScroll:true})
+ modal.scrollTop=scroll
+
 }
 function nearby(ps){
  const rows=[...ps].sort(byBest)
@@ -1630,7 +1807,7 @@ function scheme(){
  markers()
  m.on('moveend resize',markers)
  view={center:m.getCenter(),zoom:m.getZoom()};m.on('moveend',()=>{view={center:m.getCenter(),zoom:m.getZoom()}})
- map.insertAdjacentHTML('beforeend','<div class="maptools"><button onclick="locate()">◎ Рядом</button><button id="fit">Все · '+points.length+'</button><button onclick="legend()" aria-label="Легенда">?</button><button onclick="leaf.zoomOut()" aria-label="Отдалить">−</button><button onclick="leaf.zoomIn()" aria-label="Приблизить">+</button></div>')
+ map.insertAdjacentHTML('beforeend','<div class="maptools"><button onclick="locate()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 11l8 2 2 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Рядом</button><button id="fit">Все · '+points.length+'</button><button onclick="legend()" aria-label="Легенда">?</button><button onclick="leaf.zoomOut()" aria-label="Отдалить">−</button><button onclick="leaf.zoomIn()" aria-label="Приблизить">+</button></div>')
  $('#fit').onclick=fit
  m.refreshPoints=()=>{
  updateMe()
@@ -1643,7 +1820,9 @@ function scheme(){
  markers()
  }
  m.on('click',e=>{if(placing)placing(235+(e.latlng.lng-50.03)*2100,635-(e.latlng.lat-53.12)*2450)})
- return ()=>{m.off('moveend');m.off('resize',markers);m.remove();leaf=null}
+ const observeMap=new ResizeObserver(()=>{if(leaf===m&&el.clientWidth&&el.clientHeight)m.invalidateSize({animate:false,pan:true})})
+ observeMap.observe(el)
+ return ()=>{observeMap.disconnect();m.off('moveend');m.off('resize',markers);m.remove();leaf=null}
 }
 // Ночная сторона Земли. Неподвижная панорама для заголовка.
 function skyline(){
@@ -1691,6 +1870,70 @@ function skyline(){
 }
 skyline()
 
+const phoneMode=matchMedia('(max-width:800px),(max-width:1024px) and (max-height:520px) and (orientation:landscape)')
+const instant=$('#instant')
+function mobileFilters(){
+ if(!phoneMode.matches)return
+ const active=Object.values(filters).some(Boolean)||category
+ const strip=$('.chips'),x=strip.scrollLeft
+ const kind=category&&category!=='wc'?kinds[category]:'Все места'
+ strip.innerHTML=(active?'<button onclick="reset();this.parentNode?.scrollTo(0,0)" aria-label="Сбросить фильтры">Сбросить ×</button>':'')+
+ `<button id="mobileKinds" class="${category&&category!=='wc'?'on':''}" onclick="chooseKind()">${kind}<svg width="12" height="9" viewBox="0 0 12 9" aria-hidden="true"><path d="M1 2l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <button class="mobileWC ${category==='wc'?'on':''}" aria-pressed="${category==='wc'}" onclick="$('#wconly').click()">Туалет указан</button>`+strip.innerHTML
+ strip.scrollLeft=x
+}
+function chooseKind(){
+ const options=[...$('#kind').options]
+ show('Категории','<div class="kindList">'+options.map(o=>`<button aria-pressed="${o.selected}" onclick="setKind('${o.value}')">${kinds[o.value]}<small>${o.textContent.split(' · ').pop()}</small></button>`).join('')+'</div>')
+}
+function setKind(k){modal.close();const sel=$('#kind');sel.value=k;sel.dispatchEvent(new Event('change'));$('.chips').scrollLeft=0}
+function suggest(){
+ if(!phoneMode.matches||document.activeElement!==query||!query.value.trim()){instant.hidden=true;return}
+ instant.innerHTML=points.slice(0,5).map(p=>`<button onclick="instant.hidden=true;query.blur();card('${p.id}')">${esc(p.name)}<small>${esc(p.address)}</small></button>`).join('')+
+ (points.length?`<button onclick="query.blur();switchTo(3)">Все результаты · ${points.length} →</button>`:'<button onclick="query.blur();reset()">Ничего не найдено · Сбросить</button>')
+ instant.hidden=false
+}
+query.addEventListener('focus',()=>{if(phoneMode.matches){document.body.classList.add('typing');suggest()}})
+query.addEventListener('input',()=>{instant.hidden=true})
+query.addEventListener('blur',()=>{document.body.classList.remove('typing');setTimeout(()=>{if(!instant.contains(document.activeElement))instant.hidden=true},250)})
+document.addEventListener('pointerdown',e=>{if(!instant.contains(e.target)&&e.target!==query)instant.hidden=true})
+query.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&phoneMode.matches){e.preventDefault();instant.hidden=true;query.blur();switchTo(3)}
+})
+function viewport(){
+ const v=window.visualViewport
+ if(!v)return
+ document.body.classList.toggle('keyboard',v.height<innerHeight-90 && v.scale===1)
+ const root=document.documentElement.style
+ root.setProperty('--visible',v.height+'px')
+ root.setProperty('--kb',Math.max(0,window.innerHeight-v.height-v.offsetTop)+'px')
+ if(modal.open&&document.activeElement.matches('input,select')&&v.height<innerHeight-90){
+ const el=document.activeElement,r=el.getBoundingClientRect()
+ if(r.bottom>v.height+v.offsetTop-12||r.top<v.offsetTop+74)el.scrollIntoView({block:'center'})
+ }
+}
+window.visualViewport?.addEventListener('resize',viewport)
+window.visualViewport?.addEventListener('scroll',viewport)
+viewport()
+phoneMode.addEventListener('change',()=>{document.body.classList.remove('typing');instant.hidden=true;render()})
+let pull=null
+modal.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.grip'))return
+ pull={id:e.pointerId,start:e.clientY};modal.setPointerCapture(e.pointerId)
+})
+modal.addEventListener('pointermove',e=>{
+ if(pull?.id===e.pointerId)modal.style.transform='translateY('+Math.max(0,e.clientY-pull.start)+'px)'
+})
+function endPull(e){
+ if(pull?.id!==e.pointerId)return
+ if(e.type==='pointerup'&&e.clientY-pull.start>68)modal.close()
+ modal.style.transform='';pull=null
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])modal.addEventListener(name,endPull)
+modal.addEventListener('close',()=>{modal.style.transform='';pull=null;delete modal.dataset.place})
+
+
+
 function linked(){
  const id=location.hash.slice(1)
  if(seed.some(p=>p.id===id)){centerOn(id);card(id)}
@@ -1705,7 +1948,7 @@ function updateTime(){
  const now=clock().slice(0,16)
  if(now===minute||placing||document.hidden)return
  minute=now
- if(modal.open&&$('#fav')&&db.recent[0])card(db.recent[0],false)
+ if(modal.open&&modal.dataset.place)card(modal.dataset.place,false)
  if(mode===0&&!view&&leaf)view={center:leaf.getCenter(),zoom:leaf.getZoom()}
  if(filters.open||points.some(p=>scheduled(p)!==p.open||p.closed&&p.localDate!==today()))render()
 }
