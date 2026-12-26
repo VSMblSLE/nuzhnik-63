@@ -1,8 +1,8 @@
-<!-- НУЖНИК-63 v0.3.2 · 26.12.2026 -->
+<!-- НУЖНИК-63 v0.4 · 26.12.2026 -->
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#132f48"><title>НУЖНИК-63 | Самара</title>
+<meta name="theme-color" content="#020304"><title>НУЖНИК-63 | Самара</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -707,9 +707,127 @@ dialog{background:var(--paper);color:inherit;border:0;border-radius:21px;padding
 .cin div:after{top:131px;width:10px;height:10px;border:2px solid #fff;border-radius:100%}
 
 
+/* НУЖНИК-63 · ночная тема */
+:root{color-scheme:dark;--muted:#a9b5c3;--gold:#ffda8b;--panel:#10151c;--rule:#30363d;--type:Arial,"Segoe UI",sans-serif}
+body{--paper:#080b0f;--ink:#f7f9fc;--edge:var(--rule);--red:#fff;background:#040609;color:var(--ink);font:15px var(--type);-webkit-font-smoothing:antialiased}
+button,input,select,.search,.tile,.chips button,.category select,.route,.stack section,.rating,.venueinfo,.bestnote,.pickbanner,dialog,.place.pick,#trip,#toast,#badge,.state{border-radius:3px}
+button,input,select{background:transparent;border-color:#404751}
+button:hover,.place:hover,.notice button:hover{background:#1b222b;box-shadow:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #86c3ff;outline-offset:2px}
+a{color:#9ed1ff;text-underline-offset:3px}
+select option{background:#0b0f14;color:white}
+h2,h3,.heading h2{font:500 24px/1.15 var(--type);letter-spacing:-.6px}
+small,.muted,.place small,.place.pick .rowgrade,.place .rowgrade{color:var(--muted)}
+header{height:74px;padding:0 clamp(20px,2.4vw,48px);background:#020304;border-bottom:1px solid #23282e;gap:12px}
+.wordmark{width:205px;color:white;display:block}
+header button,.maptools button{font:600 12px var(--type);text-transform:uppercase;letter-spacing:1px}
+header .row{gap:14px}header .sq,.saved{border:0}.saved,.saved span{color:white}
+nav{height:100%;padding:0;background:transparent;gap:clamp(10px,2.5vw,46px)}
+nav button{padding:0 2px;height:100%;position:relative;font-size:12px;letter-spacing:1.25px;color:#aab1bd}
+nav button .ico{display:none}
+nav button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:white;transform-origin:left;transform:scaleX(0);transition:transform .22s}
+nav button.on:after,nav button:hover:after{transform:scaleX(1)}
+nav button:hover,nav button.on,header .saved:hover,header .sq:hover{color:white;background:transparent}
+.primary,.route,.on,.chips button.on,.category button[aria-pressed=true],.votes button[aria-pressed=true]{color:#030609;background:#f7f9fc;border-color:#fff}
+.primary:hover,.route:hover,.on:hover{background:#c9dcf1;color:#050709}
+.add{height:40px;padding:0 18px;font-size:18px;font-weight:400}.add span{font-size:11px;font-weight:bold}
+header .sq{padding:8px 0 8px 10px}header .sq .ico{width:26px;height:26px}header .sq path{stroke-width:1}
+aside{width:clamp(373px,28vw,464px);background:var(--paper);border-right:1px solid #3a4048;box-shadow:4px 0 24px #0005}
+.horizon{position:relative;isolation:isolate;overflow:hidden;height:clamp(90px,12.5vh,132px);flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 24px;border-bottom:1px solid #262f3a}
+#sky,.horizon:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.horizon:after{content:'';background:linear-gradient(90deg,#02050afb,#02050ad9 23%,#02050a08 71%)}
+.horizon h1{font:500 clamp(31px,2.3vw,42px)/1.07 var(--type);letter-spacing:-1.25px;margin-bottom:8px}
+.horizon small{font:500 11px var(--type);text-transform:uppercase;letter-spacing:1.7px;color:#d0dbe8;display:flex;align-items:center;gap:8px}
+#clock{font-variant-numeric:tabular-nums}#clock:before{content:'';display:inline-block;width:6px;height:6px;border-radius:100%;background:#a9dcff;box-shadow:0 0 10px #8acbff;margin:0 8px 1px 0}
+.wide .horizon{display:none}
+.tools{padding:18px 20px 10px}.tools .sq{height:44px;width:44px}.search,.category select{background:#10141a;border:1px solid #353d47}
+.search:focus-within{border-color:#9bbbd8}.search input{padding:11px 0;font-size:16px;outline:none}
+.search input::placeholder{font-size:14px;color:#a7afbb}.search .ico{width:18px;color:#dbe3ec}
+.category{gap:9px}.category select{font-size:14px;font-weight:500;padding:9px 10px;height:39px}
+.category button,.chips button{font-weight:500;font-size:13px;color:#d4dce6;border-color:#3e4752;padding:8px 10px}
+.category button{height:39px}.chips{gap:8px;border:0;padding-bottom:14px}.chips button{flex:auto}
+.notice{color:#b4beca;background:#0e1218;border-top:1px solid #242a33;border-bottom:1px solid #242a33;padding:3px 20px}
+.notice button{color:var(--gold);font-size:12px;font-weight:500}.notice span{font-size:12px}
+.heading{padding:17px 20px 12px}.heading h2{font-size:20px;letter-spacing:-.4px}.heading select{color:#c3ceda}
+#list{scrollbar-color:#485361 transparent;padding-bottom:20px}
+.place{align-items:center;padding:16px 3px;border-radius:0;border-bottom-color:#262c34}
+.place .tile{height:38px;width:38px;border:1px solid #3f4a58;color:#c5d3e2;background:#151b23;border-radius:50%;font-size:13px}
+.place .tile svg{width:21px}.topplace .tile{border:1px solid #917346;background:#271f14;color:var(--gold);font-size:22px}
+.place strong,.place.pick strong{font:600 16px/1.3 var(--type);letter-spacing:-.2px}
+.place .rowgrade{font-weight:400;font-size:11px;margin:6px 0 0}
+.place small{margin:4px 0 7px}.meta{color:#b2becd;gap:6px;font-size:12px}
+.love{color:#cbd6e3}.place.pick{background:linear-gradient(110deg,#261f16,#101215 85%);border:1px solid #856c41;padding:14px 12px;margin:2px 0 5px}
+.place.pick:hover{background:#2b251c}.place.pick .picklabel{font:600 10px/1.4 var(--type);text-transform:uppercase;letter-spacing:1.1px;color:var(--gold)}
+.pick .tile{border-color:var(--gold);background:var(--gold);color:#110f0a;font-size:16px}
+.place.pick strong{font-size:21px}
+.state{padding:4px 6px;font-size:11px}.venue{color:#e1c99a;background:#382d1b}
+dialog{background:#0c1016;border:1px solid #424c58;box-shadow:0 20px 90px #000a}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog h2{font-size:25px}dialog .stack{gap:12px}dialog .stack section,.rating,.venueinfo,.bestnote,.pickbanner,#fav[aria-pressed=true]{background:#171e27;color:#e3eaf3;border:1px solid #374354}
+dialog .stack input:not([type=checkbox]){background:#10171e;font-size:16px}
+.stack input[type=checkbox]{accent-color:white}.voting{border-color:var(--edge)}
+.pickbanner,.bestnote,#fav[aria-pressed=true]{font:600 14px var(--type);border-color:#846936;background:#2c2316;color:var(--gold)}
+#toast,#trip,#badge,.empty{background:#10151ef7;color:#f8fbff;border:1px solid #525b68}
+#trip button{color:white}.empty{box-shadow:0 5px 25px #0008}
+#stage,.leaflet-container{background:#070c12!important}
+.leaflet-tile-pane img.leaflet-tile{filter:invert(1) grayscale(1) brightness(1.13) contrast(.96) sepia(.35) hue-rotate(166deg) saturate(1.8)}
+.leaflet-control-attribution.leaflet-control{background:#06090ff2;color:#dce7f1;font:11px/1.5 var(--type);padding:2px 7px}
+.leaflet-control-attribution a{color:#dce7f1}
+.marker div{background:#0a1019ed!important;border:1px solid #9aacc3;color:#f5faff;font:600 13px var(--type);box-shadow:0 2px 6px #0008,0 0 0 3px #10182452}
+.marker div[data-count="1"]{background:#233044!important;border-color:#dbe8f9}
+.marker.star div{color:var(--gold);background:#241c10!important;border:2px solid #ffd581;font-size:25px;box-shadow:0 0 0 4px #f4bf5425,0 3px 11px #0009}
+.marker b,.marker i{border:1px solid #131921;background:#e6edf6;color:#11171f}.marker i{background:#f0aeb9}
+.marker:hover div{background:#e8f1ff!important;color:#04070a;outline:2px solid #8a9ab2}
+.cin div{background:#ffda8b;border:1px solid #fff4d5;color:#100d08;font:700 14px var(--type);letter-spacing:.4px;text-transform:uppercase;border-radius:3px;box-shadow:0 0 0 4px #e6b45e30,0 4px 20px #0008}
+.cin div b{color:#17130d;font-size:15px}.cin div:before,.cin div:after{background:#ffda8b}.cin div:before{width:2px;box-shadow:0 0 3px #211907}
+.maptools{left:22px;bottom:27px;gap:0;box-shadow:0 3px 20px #0006}
+.maptools button{border:1px solid #58616c;border-radius:0;box-shadow:none;background:#070a0eee;color:white;height:44px;padding:0 16px;letter-spacing:.6px}
+.maptools button+button{border-left:0}.maptools button:hover,.maptools button:first-child{background:white;color:black}
+.maptools button:first-child:hover{background:#dceafa}
+.maptools button:nth-last-child(-n+2){width:44px;font-weight:400}
+@media(min-width:801px) and (max-height:720px){.horizon{height:72px}.horizon h1{font-size:28px}.tools{padding-top:10px}header{height:60px}}
+@media(max-width:1180px){header{padding:0 20px}.wordmark{width:176px}nav{gap:18px}header .row{gap:6px}.saved,.add{font-size:20px}.add{width:40px;padding:0}}
+@media(max-width:940px){nav{gap:12px}nav button{font-size:11px;letter-spacing:.6px}.wordmark{width:160px}header{padding:0 14px}}
+@media(max-width:800px){
+header{height:auto;gap:0;padding:7px 12px 0}.wordmark{width:158px}.horizon{display:none}header .row{gap:5px}
+header .sq,.saved,.add{width:40px;height:40px;padding:0;font-size:20px}header .sq .ico{width:23px}
+nav{height:42px;gap:3px;border-top:1px solid #20262c;margin-top:6px;border-radius:0}
+nav button{font-size:11px;letter-spacing:.45px;padding:0;min-height:40px}
+aside{width:100%;border:0}.tools{padding:10px 12px 8px;gap:8px}.search input{padding:9px 0}.tools .sq{height:40px;width:40px}
+.category{gap:8px;padding:0 12px 8px}.category button,.category select{height:36px;font-size:13px;padding:7px}
+.chips{gap:6px;padding:0 12px 9px}.chips button{font-size:12px;padding:8px 5px;min-height:34px}
+.notice{padding:1px 12px}.notice button{min-height:30px}
+.maptools{left:12px;bottom:calc(26px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
+.maptools button{font-size:11px;padding:0 10px;min-width:40px}
+.wide #list{padding-bottom:30px}.wide .heading{padding:10px 12px}
+dialog{padding:18px}dialog h2{font-size:22px}
+}
+@media(max-width:365px){.wordmark{width:137px}nav button{font-size:10px}.category button,.category select{font-size:12px}.chips button{font-size:11px}.maptools button{padding:0 7px;letter-spacing:0}.maptools button:nth-last-child(-n+2){width:40px}.notice button{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){header{height:50px;flex-wrap:nowrap;padding:0 12px}nav{order:initial;width:auto;gap:10px;margin:0;border:0;height:100%}nav button{flex:auto}.wordmark{width:135px}main{flex-direction:row}aside{width:320px}.wide aside{width:100%}.horizon{display:none}.chips{padding:0 10px 7px}.chips button{font-size:11px;padding:7px 4px}.heading,#list{display:none}.wide .heading{display:flex}.maptools{left:8px;max-width:calc(100% - 16px)}.maptools button{padding:0 8px}.saved span,.add span{display:none}}
+@media(max-width:680px) and (orientation:landscape){header .wordmark{width:95px}nav{gap:4px}nav button{font-size:10px;letter-spacing:0}.maptools button{min-width:32px;padding:0 5px}aside{width:285px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cin.below div:before{top:-68px;height:68px}.cin.below div:after{top:-77px}
+@media(min-width:801px){.wide .tools{padding-bottom:10px}.wide .category select{flex:0 1 270px}.wide .chips button{flex:none}.wide .heading{padding:12px 20px}.wide .place{margin:0;height:100%}}
+
+nav button.on:hover{color:white;background:transparent}
+.cin div:before,.cin div:after{left:var(--pin-x,50%)}
+#mobileSky{display:none}
+@media(max-width:800px){
+header{position:relative;isolation:isolate}
+#mobileSky{display:block;position:absolute;z-index:-1;top:0;left:0;width:100%;height:53px;opacity:.82;mask-image:linear-gradient(90deg,transparent 4%,#0007 32%,black 54%,#0005 73%,transparent 100%)}
+.wordmark{filter:drop-shadow(0 1px 5px #000)}
+}
+@media(max-width:800px) and (orientation:landscape) and (max-height:500px){#mobileSky{display:none}}
+@media(max-width:600px) and (orientation:landscape) and (max-height:500px){header .wordmark{display:none}header{gap:4px}aside{width:47%}.category{padding:0 6px 6px}.category button{font-size:10px;padding:2px}.tools{padding:5px 6px}.chips{gap:3px;padding:0 6px 4px}.chips button{font-size:10px;padding:6px 2px}.notice{padding:1px 6px}.notice span{display:none}.maptools{left:4px;max-width:calc(100% - 8px)}.maptools button{padding:0 3px;min-width:28px;font-size:10px}.maptools button:nth-last-child(-n+2){width:34px}}
+
+
 </style>
-<header><div class="row"><svg class="logo" width="50" height="54" viewBox="0 0 52 56" aria-label="Коза Зина"><path fill="#c84230" d="M2 3Q26 -2 50 3V31Q50 46 26 55Q2 46 2 31Z"/><g fill="#fff9e8"><path d="M20 20Q8 9 15 5Q12 10 24 15L28 15Q40 10 37 5Q44 9 32 20L45 16Q44 25 36 25L32 39L26 47L20 39L16 25Q8 25 7 16Z"/><path fill="#132f48" d="M17 25L23 27L22 30L19 29ZM35 25L29 27L30 30L33 29ZM22 35H30L26 39Z"/></g></svg><div class="brand">НУЖНИК-63<small>Не терпи - найди</small></div></div><nav></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
-<main><aside><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
+<header><canvas id="mobileSky" width="900" height="160" aria-hidden="true"></canvas>
+<svg class="wordmark" viewBox="0 0 242 40" role="img" aria-label="НУЖНИК-63">
+<g transform="translate(6 13) skewX(-11)" stroke="white" fill="none" stroke-width="3.6" stroke-linejoin="bevel">
+<path d="M0 0v16M0 8h19M19 0v16M25 0l8 9h12M46 0v11q0 4-5 4H26M52 0l9 8-9 8M61 8h15M69 0v16M86 0L76 8l10 8M92 0v16M92 8h18M110 0v16M117 0v15l19-14v15M143 0v16M143 8h10l10 8M171 8h10M206 1h-13q-5 0-5 5v5q0 4 5 4h9q5 0 5-4t-5-4h-13M213 1h13q5 0 5 3.5T226 8h-9 9q5 0 5 3.5t-5 3.5h-13"/>
+</g><path fill="white" d="M146 23Q173 3 227 3Q181 5 156 22Z"/></svg><nav></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
+<main><aside><div class="horizon"><canvas aria-hidden="true" id="sky"></canvas><h1>Самара</h1><small><time id="clock"></time> · UTC+4</small></div><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
 <div id="stage"><div id="map"></div><div id="badge"></div><div id="trip" hidden></div></div></main>
 <dialog id="modal"></dialog><div id="toast" hidden></div>
 <script>/*BSD 2-Clause License
@@ -756,13 +874,13 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
   container.append(host)
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>
-    *{box-sizing:border-box;font:600 12px system-ui;color:#15394a;user-select:none}
+    *{box-sizing:border-box;font:600 12px system-ui;color:#e4ebf3;user-select:none}
     canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
     canvas:active{cursor:grabbing}
-    button,output{background:#fffdf6;border:0;box-shadow:0 2px 6px #18394a32;border-radius:10px;padding:7px;cursor:pointer}
+    button,output{background:#0b1016;border:0;box-shadow:0 2px 6px #18394a32;border-radius:2px;border:1px solid #516274;padding:7px;cursor:pointer}
     nav{position:absolute;top:15px;right:13px;display:grid;gap:5px}
-    nav button{width:38px;height:38px;font-size:19px}
-    button:hover{background:#e2f6ff}
+    nav button{width:42px;height:42px;font-size:19px}
+    button:hover{background:#283441}
     output{position:absolute;bottom:10px;left:10px;font-size:11px;cursor:default}
     .pin{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid white;padding:0;
       color:white;box-shadow:0 2px 4px #14344055;background:var(--ink);font-weight:800}
@@ -788,7 +906,7 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
   function tile(x,y,w,d,z,color){
     face(color,[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z])
   }
-  function box(x,y,w,d,h,roof,front='#ecd8bc',side='#b2ad9e',z=0){
+  function box(x,y,w,d,h,roof,front='#435566',side='#2d3542',z=0){
     let t=z+h
     for(let a of [x,x+w]) face(side,[a,y,z],[a,y+d,z],[a,y+d,t],[a,y,t])
     for(let b of [y,y+d]) face(front,[x,b,z],[x+w,b,z],[x+w,b,t],[x,b,t])
@@ -804,12 +922,12 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
   function strip(x,w,z,color){
     face(color,[x-180,-1500,z],[x+620,2500,z],[x+620+w,2500,z],[x-180+w,-1500,z])
   }
-  strip(-3300,3300,-1,'#80c6d9')
-  strip(-38,38,-.6,'#a1d9e3')
-  strip(0,3500,0,'#fff8e9')
-  strip(0,16,.25,'#f5d399')
-  strip(16,16,.25,'#a8cd9b')
-  for(let i=0;i<410;i++)tile(bank(i*3-250)-rnd()*650-10,i*3-250,3+rnd()*14,1,-.1,'#ccedf0')
+  strip(-3300,3300,-1,'#082239')
+  strip(-38,38,-.6,'#174664')
+  strip(0,3500,0,'#0b1018')
+  strip(0,16,.25,'#618492')
+  strip(16,16,.25,'#1c4841')
+  for(let i=0;i<410;i++)tile(bank(i*3-250)-rnd()*650-10,i*3-250,3+rnd()*14,1,-.1,'#377895')
   for(let y=-240;y<1000;y+=119){
     let x=bank(y)-65-rnd()*76
     box(x,y,25,7,3,'#fffefa','#ba6247')
@@ -817,28 +935,28 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
   }
   function tree(x,y){
     let t=7+rnd()*7
-    tile(x-1,y-2,7,5,.9,'#8eb788')
-    taper(x,y,1,4,0,t,'#569777','#397c67')
+    tile(x-1,y-2,7,5,.9,'#245649')
+    taper(x,y,1,4,0,t,'#326256','#1c453c')
   }
   for(let y=-100;y<820;y+=12)tree(bank(y)+24,y)
   for(let y=-144;y<860;y+=72)for(let x=0;x<1300;x+=80){
     if(x<bank(y+60)+32)continue
     const park=rnd()<.16
-    tile(x,y,70,62,.45,park?'#afd39b':'#e3dfce')
+    tile(x,y,70,62,.45,park?'#1a3935':'#212936')
     if(park){for(let j=0;j<16;j++)tree(x+5+rnd()*60,y+5+rnd()*52);continue}
     for(let j=0;j<4;j++){
       let a=x+5+j%2*34,b=y+5+(j>>1)*30,h=6+rnd()*rnd()*36
       if(rnd()<.22){tree(a+8,b+9);tree(a+17,b+13);continue}
-      tile(a+3,b+2,24+h*.2,20+h*.15,.7,'#c9c6bc')
-      box(a,b,24,19,h,rnd()<.3?'#d18b70':'#fff9e9',rnd()<.5?'#f4d8ac':'#f2ede1','#b7b9b6')
+      tile(a+3,b+2,24+h*.2,20+h*.15,.7,'#171c26')
+      box(a,b,24,19,h,rnd()<.3?'#805c45':'#56687d',rnd()<.5?'#344152':'#364450','#202b39')
       if(h>15){
-        box(a+3,b+3,8,7,2,'#eeeadf','#d3c3b4','#b9ac9d',h)
-        for(let z=4;z<h-2;z+=6)face('#9fb4b6',[a+3,b+19.2,z],[a+21,b+19.2,z],[a+21,b+19.2,z+2],[a+3,b+19.2,z+2])
+        box(a+3,b+3,8,7,2,'#76889c','#4a5b71','#29394b',h)
+        for(let z=4;z<h-2;z+=6)face('#f5c780',[a+3,b+19.2,z],[a+21,b+19.2,z],[a+21,b+19.2,z+2],[a+3,b+19.2,z+2])
       }
     }
   }
   // Ракета, ладья, завод, театр и входы метро.
-  box(394,277,49,56,4,'#ddd1bb')
+  box(394,277,49,56,4,'#3b4857')
   taper(419,306,4,18,8,34,'#8299a0','#546d7a')
   taper(419,306,38,8,8,38,'#fffffd','#d0dddf')
   taper(419,306,76,8,0,21,'#ef5c42','#b83a29')
@@ -878,7 +996,7 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('WebGL')
     gl.useProgram(program)
     gl.enable(gl.DEPTH_TEST)
-    gl.clearColor(.96,.93,.87,1)
+    gl.clearColor(.043,.063,.094,1)
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(tri),gl.STATIC_DRAW)
     for(let name of ['p','col']){
@@ -931,7 +1049,7 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
     }else{
       const ctx=canvas.getContext('2d')
       ctx.setTransform(ratio,0,0,ratio,0,0)
-      ctx.fillStyle='#fff8e9';ctx.fillRect(0,0,W,H)
+      ctx.fillStyle='#0b1018';ctx.fillRect(0,0,W,H)
       if(oldAngle!==angle){
         oldAngle=angle
         for(const f of faces){
@@ -959,9 +1077,9 @@ window.drawCity = function(container, points, select, destinationId, origin={x:3
     })
     for(const {ps,b} of occupied){
       const p=ps[0]
-      b.dataset.count=ps.length; if(p.best)b.style.fontSize=ps.length>1?'14px':'21px'
+      b.dataset.count=ps.length; if(p.best)b.style.fontSize=ps.length>1?'12px':'21px'
       b.textContent=(p.best?'★':ps.length===1?symbolFor(p):'')+(ps.length>1?ps.length:'')
-      if(p.featured){b.textContent='№1'+(ps.length>1?' · '+ps.length:'');b.style.background='#842139';b.style.color='#ffdf82';b.style.border='2px solid #ffc95e';b.style.width='64px';b.style.borderRadius='14px';b.style.marginLeft='-17px';b.style.zIndex='3'}
+      if(p.featured){b.textContent='№1'+(ps.length>1?' · '+ps.length:'');b.style.background='#0e1114';b.style.color='#ffd47a';b.style.border='2px solid #ffc95e';b.style.width='64px';b.style.borderRadius='14px';b.style.marginLeft='-17px';b.style.zIndex='3'}
       b.setAttribute('aria-label',p.name+(ps.length>1?' · Мест '+ps.length:''))
       b.onclick=()=>ps.length>1?nearby(ps):select(p.id)
     }
@@ -1021,7 +1139,7 @@ window.drawMetro = function drawMetro(container, points, select) {
   const longitude = p => Number.isFinite(p.lon) ? p.lon : p.x;
   const latitude = p => Number.isFinite(p.lat) ? p.lat : -p.y;
   all.sort((a,b) => longitude(a)-longitude(b) || latitude(b)-latitude(a));
-  const colors = ['#087f80','#cc4933','#235999'];
+  const colors = ['#68d7c6','#ff997b','#80b8ff'];
   const names = ['Запад','Середина','Восток'];
   const tracks = [0,1,2].map(i => all.slice(Math.round(i*all.length/3), Math.round((i+1)*all.length/3)).sort((a,b) => latitude(b)-latitude(a)));
   const pitch = 46, n = Math.max(4,...tracks.map(t => t.length));
@@ -1033,17 +1151,17 @@ window.drawMetro = function drawMetro(container, points, select) {
   root.className = 'n63metro';
   root.innerHTML = `
     <style>
-    .n63metro{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;background:#faf7ed;color:#132f48;font:14px/1.3 system-ui,sans-serif}
+    .n63metro{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;background:#090d13;color:#eff5ff;font:14px/1.3 system-ui,sans-serif}
     .n63metro .n63head{padding:15px 20px 10px 190px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:6px 20px;flex-wrap:wrap;text-align:center;box-shadow:0 1px #132f4822;z-index:1}
-    .n63metro .n63head strong{font:700 clamp(16px,1.35vw,22px) Georgia,serif}
-    .n63metro .n63head span{font-size:12px;color:#625943}
-    .n63metro .n63rail{flex:1;min-height:0;overflow:auto;padding-bottom:28px;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x proximity;background:radial-gradient(#132f4810 1px,transparent 1px) 0 0/19px 19px}
-    .n63metro .n63rail>svg{display:block;position:static;width:100%;height:auto;min-width:870px;max-width:1220px;margin:auto;font:500 16px system-ui,sans-serif;fill:#132f48;overflow:visible}
+    .n63metro .n63head strong{font:500 clamp(16px,1.35vw,22px) Arial,serif}
+    .n63metro .n63head span{font-size:12px;color:#bac7d8}
+    .n63metro .n63rail{flex:1;min-height:0;overflow:auto;padding-bottom:28px;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x proximity;background:radial-gradient(#919eb720 1px,transparent 1px) 0 0/19px 19px}
+    .n63metro .n63rail>svg{display:block;position:static;width:100%;height:auto;min-width:870px;max-width:1220px;margin:auto;font:500 16px system-ui,sans-serif;fill:#eff5ff;overflow:visible}
     .n63metro g[role=button]{cursor:pointer;outline:none}
-    .n63metro g[role=button]:is(:focus-visible,:hover) rect{fill:#fff;stroke:#132f48;stroke-width:1.75}
+    .n63metro g[role=button]:is(:focus-visible,:hover) rect{fill:#1b2736;stroke:#a8bee0;stroke-width:1.75}
     .n63metro g[role=button]:is(:focus-visible,:hover) text{font-weight:bold}
     .n63metro .n63jump{display:flex;gap:4px;padding:8px;justify-content:center;flex-wrap:wrap}
-    .n63metro .n63jump button{font:600 12px system-ui;color:#fff;min-height:32px;padding:5px 9px;border:none;border-radius:20px;cursor:pointer}
+    .n63metro .n63jump button{font:600 12px system-ui;color:#060b12;min-height:38px;padding:5px 9px;border:none;border-radius:3px;cursor:pointer}
     @media(max-width:850px){.n63metro .n63head{padding:40px 8px 7px}.n63metro .n63jump button{font-size:11px}}
     </style>
     <div class="n63head"><strong></strong><span>Линии по долготе · Точки с севера на юг · Схема условная</span></div>
@@ -1072,7 +1190,7 @@ window.drawMetro = function drawMetro(container, points, select) {
     jump.appendChild(btn);
     const x = j => base + (j < top || j > bottom ? 22 : 0);
     add('circle',{cx:base+22,cy:38,r:16,fill:color});
-    add('text',{x:base+22,y:44,'text-anchor':'middle',fill:'white','font-weight':800},svg,i+1);
+    add('text',{x:base+22,y:44,'text-anchor':'middle',fill:'#0a1018','font-weight':800},svg,i+1);
     add('text',{x:base+50,y:45,'font-weight':750,'font-size':19,fill:color},svg,names[i]);
     const last = lane.length-1;
     if (last<0) return;
@@ -1088,7 +1206,7 @@ window.drawMetro = function drawMetro(container, points, select) {
       }
       add('title',{},group,caption);
       add('rect',{x:-15,y:-21,width:264,height:42,rx:9,fill:'transparent'},group);
-      add('circle',{r:7,fill:'white',stroke:color,'stroke-width':3.5},group);
+      add('circle',{r:7,fill:'#0c151f',stroke:color,'stroke-width':3.5},group);
       if(p.featured){add('circle',{r:14,fill:'#842139',stroke:'#ffd364','stroke-width':2},group);add('text',{x:0,y:5,'text-anchor':'middle',fill:'white'},group,'1')}
       if(p.best){add('circle',{r:13,fill:'#ffcf52',stroke:'#fff','stroke-width':2},group);add('text',{x:0,y:5,'text-anchor':'middle',fill:'#132f48'},group,'★')}
       const lineText = (value,attrs) => {
@@ -1104,7 +1222,7 @@ window.drawMetro = function drawMetro(container, points, select) {
         label.textContent=value.slice(0,lo)+'…';
       };
       lineText((p.featured?'№ 1 · ':'')+(p.closed?'Закрыто · ':'')+titleOf(p),{y:-2,'font-weight':650});
-      lineText(detailOf(p),{y:15,'font-size':13,fill:'#50616b'});
+      lineText(detailOf(p),{y:15,'font-size':13,fill:'#b6c4d7'});
       group.onclick = () => select(p.id);
       group.onkeydown = e => {
         if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id);}
@@ -1243,7 +1361,7 @@ function switchTo(i){mode=i;placing=null;render()}
 function reset(){category='';filters={};query.value='';view=null;render()}
 function state(p){
  if(p.venue&&!p.closed)return '<span class="state venue">'+(p.wc?'WC · Вход уточните':'WC не подтверждён')+'</span>'
- const c=p.closed?'#982b29':colors[p.access]
+ const c=p.closed?'#ff9b94':({'Свободно':'#79e5c4','С покупкой':'#ffce87','Клиентам':'#b4d2ff','Платно':'#ffa598','Уточнить':'#c3d0df'}[p.access]||'#fff')
  return `<span class="state" style="color:${c};background:${c}16">${p.closed?'× Закрыто сегодня':p.access==='Уточнить'?'Цена неизвестна':p.access==='Свободно'?'Бесплатно':p.access}</span>`
 }
 function toggle(k){filters[k]=!filters[k];view=null;render()}
@@ -1378,7 +1496,7 @@ function filterForm(){
  modal.querySelector('form').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target).keys()].map(k=>[k,true]));modal.close();view=null;render()}
 }
 function menu(){
- show('НУЖНИК-63 · v0.3.2',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
+ show('НУЖНИК-63 · v0.4',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Выгрузка 26 декабря 2026 года. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
 }
 function library(){
  const rows=ids=>ids.map(get).filter(Boolean).map(row).join('')
@@ -1452,7 +1570,7 @@ function scheme(){
  m.attributionControl.setPrefix(false)
  m.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · ODbL')
  
- L.polyline(roads,{color:'#fff',weight:3,interactive:false,pane:'tilePane'}).addTo(m)
+ L.polyline(roads,{color:'#344251',weight:2,interactive:false,pane:'tilePane'}).addTo(m)
  if(location.protocol!=='file:'){
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19})
  tiles.on('tileerror',()=>{$('#badge').textContent='Часть карты недоступна'})
@@ -1470,12 +1588,15 @@ function scheme(){
  const clusters=[],cells=new Map()
  for(const p of [...points].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(b.fav)-Number(a.fav)||byBest(a,b))){
  if(p.featured){
- const badge=L.divIcon({className:'cin',iconSize:[130,37],iconAnchor:[65,138],html:'<div data-count="1"><b>№ 1</b> Чин Чин</div>'})
+ const xy=m.latLngToContainerPoint([p.lat,p.lon]),below=xy.y<141
+ const ax=xy.x>=0&&xy.x<=m.getSize().x?Math.min(123,Math.max(7,Math.min(xy.x-5,Math.max(65,xy.x+135-m.getSize().x)))):65
+ const badge=L.divIcon({className:'cin'+(below?' below':''),iconSize:[130,37],iconAnchor:[ax,below?-70:138],html:'<div data-count="1"><b>№ 1</b> Чин Чин</div>'})
  const special=L.marker([p.lat,p.lon],{icon:badge,title:'Чин Чин · Лучшее место по выбору редакции',zIndexOffset:2000}).addTo(group)
+ special.getElement().style.setProperty('--pin-x',ax+'px')
  special.on('click',()=>card(p.id))
  continue
  }
- const pt=m.latLngToLayerPoint([p.lat,p.lon]),r=p.best?25:p.fav?24:20,x=Math.floor(pt.x/50),y=Math.floor(pt.y/50)
+ const pt=m.latLngToLayerPoint([p.lat,p.lon]),r=p.best?25:p.fav?24:23,x=Math.floor(pt.x/50),y=Math.floor(pt.y/50)
  let c
  for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++){
  for(const g of cells.get(i+','+j)||[])if((!c||c.order>g.order)&&g.pt.distanceTo(pt)<r+g.r)c=g
@@ -1507,7 +1628,7 @@ function scheme(){
  else if(points.length!==seed.length+db.queue.length)fit()
  else m.setView([53.207,50.146],el.clientWidth<600?12:13)
  markers()
- m.on('zoomend',markers)
+ m.on('moveend resize',markers)
  view={center:m.getCenter(),zoom:m.getZoom()};m.on('moveend',()=>{view={center:m.getCenter(),zoom:m.getZoom()}})
  map.insertAdjacentHTML('beforeend','<div class="maptools"><button onclick="locate()">◎ Рядом</button><button id="fit">Все · '+points.length+'</button><button onclick="legend()" aria-label="Легенда">?</button><button onclick="leaf.zoomOut()" aria-label="Отдалить">−</button><button onclick="leaf.zoomIn()" aria-label="Приблизить">+</button></div>')
  $('#fit').onclick=fit
@@ -1522,8 +1643,54 @@ function scheme(){
  markers()
  }
  m.on('click',e=>{if(placing)placing(235+(e.latlng.lng-50.03)*2100,635-(e.latlng.lat-53.12)*2450)})
- return ()=>{m.off('moveend');m.off('zoomend',markers);m.remove();leaf=null}
+ return ()=>{m.off('moveend');m.off('resize',markers);m.remove();leaf=null}
 }
+// Ночная сторона Земли. Неподвижная панорама для заголовка.
+function skyline(){
+ const label=document.getElementById('clock')
+ const tick=()=>label.textContent=new Date(Date.now()+14400000).toISOString().slice(11,16)
+ tick();setInterval(tick,15000)
+ const c=document.getElementById('sky'),ctx=c.getContext('2d')
+ const W=c.width=900,H=c.height=246
+ let seedValue=3921
+ const rnd=()=>((seedValue=(1664525*seedValue+1013904223)>>>0)/4294967296)
+ const grid=Float32Array.from({length:65536},rnd)
+ const mix=(a,b,t)=>a+(b-a)*t
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y),k=(i+256*j)&65535
+  x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y)
+  return mix(mix(grid[k],grid[(k+1)&65535],x),mix(grid[(k+256)&65535],grid[(k+257)&65535],x),y)
+ }
+ const pixels=ctx.createImageData(W,H),v=pixels.data
+ const edge=x=>68+.00033*(x-758)**2
+ for(let x=0;x<W;x++)for(let y=0;y<H;y++){
+  const h=y-edge(x),a=Math.exp(-Math.abs(h)/13),b=Math.exp(-Math.abs(h)/3),j=4*(y*W+x)
+  const flare=Math.exp(-(((x-611)/95)**2)),light=.26+.74*flare
+  let r=3,g=5,blue=9
+  if(h>0){
+   const u=x+.3*y,w=Math.sqrt(h)*40
+   let f=0,amp=.48
+   for(let z=145;z>1;z*=.49){f+=noise((u+w*.38)/z,w/z)*amp;amp*=.54}
+   const cloud=Math.max(0,f-.415)*2.9
+   const dry=noise(u/55,w/85)
+   const lit=light*Math.exp(-h/80)
+   const glow=(cloud*(.5+rnd()*.55)+.12)*lit
+   r+=88*glow+6*dry;g+=128*glow+10*dry;blue+=155*glow+20*dry
+   const city=Math.max(0,.15-Math.abs(dry-.45))*Math.max(0,noise(u/23,w/29)-.47)*14
+   const lamp=city*(rnd()>.85?235:30)*Math.min(1,h/23)
+   r+=lamp;g+=lamp*.72;blue+=lamp*.36
+  }else if(rnd()<.0019){r=g=blue=30+155*rnd()}
+  const sun=Math.exp(-Math.hypot((x-611)*.7,y-edge(611))/28)
+  v[j]=r+light*(23*a+155*b)+sun*265
+  v[j+1]=g+light*(91*a+144*b)+sun*275
+  v[j+2]=blue+light*(190*a+165*b)+sun*255
+  v[j+3]=255
+ }
+ ctx.putImageData(pixels,0,0)
+ document.getElementById('mobileSky').getContext('2d').drawImage(c,110,4,790,174,0,0,900,160)
+}
+skyline()
+
 function linked(){
  const id=location.hash.slice(1)
  if(seed.some(p=>p.id===id)){centerOn(id);card(id)}
