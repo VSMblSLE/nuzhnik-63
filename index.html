@@ -1,8 +1,8 @@
-<!-- НУЖНИК-63 v0.5.1 · 26.12.2026 -->
+<!-- НУЖНИК-63 v0.6 · 26.12.2026 -->
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020304"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Нужник-63">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -952,12 +952,91 @@ header .wordmark{width:94px}.maptools button:first-child{padding-inline:9px}#fit
 
 
 
+/* Светлая тема городского гида */
+:root{color-scheme:light;--type:system-ui,"Segoe UI",sans-serif;--muted:#526967;--gold:#80500d;--rule:#d8e6e1;--panel:#f2f8f6;--sea:#00675e;--mint:#dbf6ed}
+html,body{background:#f5faf8;color:#173b39}
+body{--paper:#fff;--ink:#173b39;--edge:var(--rule);--red:#af372a}
+#mobileSky,#sky,.horizon{display:none!important}
+header,aside,header #tabs,#modal,#modal .sheethead,#instant:not([hidden]){background:white;color:var(--ink);border-color:var(--rule)}
+header{box-shadow:0 2px 12px #16453809}
+.brand63{font:800 clamp(21px,2.1vw,30px)/1 var(--type);letter-spacing:-.9px;color:#04554f;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.brand63 b{background:var(--mint);color:var(--sea);font-size:.77em;padding:.35em;border-radius:12px;letter-spacing:-.4px}
+header button,.maptools button,nav button{letter-spacing:normal;text-transform:none;font-size:14px}
+header .saved,header .saved span,header .sq,.love{color:var(--sea)}
+button,input,select,.search,.category select,.route,.stack section,.rating,.venueinfo,.bestnote,.pickbanner,dialog,.place.pick,#trip,#toast,#badge,.state,.empty{border-radius:14px;border-color:#cddfda}
+button:hover,.place:hover,.notice button:hover,header .saved:hover,header .sq:hover,#modal .sheethead .sq,.tools .sq{background:#edf8f4;color:#004e46}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#017367}
+a{color:#00655f}
+#tabs button{color:#47615f;font-weight:600}
+#tabs button:after{display:none}
+#tabs button.on,#tabs button:hover,#tabs button.on:hover,#modal .kindList button[aria-pressed=true],#fav[aria-pressed=true]{color:#005d52;background:var(--mint);border-color:#9bdac9;border-radius:14px}
+header .add,.primary,.route,.tools .sq.on,.chips button.on,.chips #mobileKinds.on,.chips button.mobileWC.on,.category button[aria-pressed=true],.votes button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+.primary:hover,.route:hover,.on:hover{background:#004d46;color:white}
+.tools .search,.category select,#modal .stack input:not([type=checkbox]),#modal select,.tools .sq,select option{background:#f2f8f6;color:var(--ink);border-color:var(--rule)}
+.search input::placeholder,.search .ico,.heading select,#modal .visitMore>summary,.meta{color:var(--muted)}
+.search:focus-within{border-color:var(--sea)}
+.chips button,.chips #mobileKinds,.category button,.chips button.mobileWC{color:#155a53;border-color:#c4e1d7;background:#f1fbf7;border-radius:22px}
+.chips button:hover:not(.on),.category button:hover:not([aria-pressed=true]){background:#dff4ed}
+.notice{color:var(--muted);background:#f7fbfa;border-color:var(--rule)}
+.heading h2,dialog h2,h3{font-weight:700}
+.place{border-radius:0;border-bottom-color:var(--rule)}
+.place .tile{background:#e8f7f2;border-color:#cbebe1;color:#07695e}
+.place.pick,.place.pick:hover,.pickbanner,.bestnote,#modal .stack .pickbanner,#modal .stack .bestnote,.topplace .tile,.pick .tile{background:#fff7de;color:#744808;border-color:#f0d48d}
+.place.pick strong{color:#553b13}
+.place .rowgrade{font-size:12px}
+.state{border-radius:8px;font-size:12px}
+.state[style]{background:#edf3f5!important;color:#374f5d!important}
+.state[style*="79e5c4"]{background:#d5f7ea!important;color:#005e4d!important}
+.state[style*="ff9b94"],.state[style*="ffa598"]{background:#ffebe6!important;color:#9e3624!important}
+.venue,#modal .venueinfo,.state[style*="ffce87"]{background:#fff5da!important;color:#735114!important;border-color:#f5e1b5}
+#modal .stack section,#modal .rating{background:#f2f8f6;border-color:var(--rule);color:var(--ink)}
+#modal .sheethead{box-shadow:0 1px var(--rule)}
+#modal .grip:before{background:#a2beba}
+#modal #applyFilters{box-shadow:0 10px 0 10px white}
+#modal::backdrop{background:#10363066}
+#modal input[type=checkbox]{accent-color:var(--sea)}
+#instant:not([hidden]){box-shadow:0 8px 26px #16453826}
+#stage,.leaflet-container{background:#e5efeb!important}
+.leaflet-tile-pane img.leaflet-tile{filter:saturate(.74)}
+.leaflet-control-attribution.leaflet-control,.leaflet-control-attribution a,#badge,.empty{background:#fffffff5;color:#1a5551;border-color:var(--rule)}
+.marker div,.marker div[data-count="1"]{background:#07665f!important;color:white;border:2px solid white;box-shadow:0 2px 8px #14423b52}
+.marker div[data-count="1"]{background:#fff!important;color:#075b54;border-color:#087568}
+.marker.star div,.marker.star div[data-count="1"],.cin div{background:#ffda80!important;color:#533903;border-color:white;box-shadow:0 2px 8px #68401146;border-radius:18px}
+.marker:hover div{background:#003e39!important;color:white}
+.marker b,.marker i{border-color:white;background:#074d49;color:white}
+.marker i{background:#b7364c}
+.maptools{box-shadow:none;gap:6px}
+.maptools button,.maptools button+button,.maptools button:nth-last-child(-n+2){background:white;color:var(--sea);box-shadow:0 2px 10px #12362f30;border:1px solid #d5e6e1}
+.maptools button:first-child,.maptools button:hover,.maptools button:first-child:hover{background:var(--sea);color:white}
+#map .n63metro{background:#f5faf8;color:var(--ink)}
+#map .n63metro .n63head span{color:var(--muted)}
+#map .n63metro .n63rail>svg,#map .n63metro text[font-size="19"]{fill:var(--ink)}
+#map .n63metro text[font-size="13"]{fill:var(--muted)}
+#map .n63metro g[role=button]:is(:focus-visible,:hover) rect{fill:var(--mint);stroke:var(--sea)}
+#map .n63metro .n63jump button{border-radius:18px}
+@media(min-width:801px) and (min-height:521px){
+ #tabs{height:auto;gap:4px;padding:4px;background:#f0f7f4;border-radius:18px}
+ #tabs button{padding:10px clamp(8px,1vw,17px);border-radius:14px;height:auto}
+ #tabs button.on{background:white;color:#005b52;box-shadow:0 1px 5px #15473b24}
+ .maptools button,.maptools button+button{border-radius:22px}
+}
+@media(max-width:800px),(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+ .brand63{font-size:23px}
+ header #tabs{box-shadow:0 -3px 14px #153d360b;gap:3px}
+ #tabs button{border-radius:14px;margin:4px 0}
+ header .add{border-radius:50%}
+}
+@media(max-width:365px),(max-width:1024px) and (max-height:520px) and (orientation:landscape){.brand63{font-size:18px;gap:3px}.brand63 b{padding:.28em;border-radius:8px}}
+
+.chips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;scrollbar-color:#97c6ba transparent}.chips::-webkit-scrollbar{display:block;height:3px}.chips::-webkit-scrollbar-thumb{background:#97c6ba}
+.chips button{flex:none;white-space:nowrap}
+.chips #near63,body .maptools button:first-child{background:#006b56!important;color:white!important;border-color:#006b56!important;border-radius:24px}
+.gps63{pointer-events:none!important;background:#146dee;border:2px solid white;box-shadow:0 0 0 3px #246ffd30;border-radius:100%}.gps63 span{position:absolute;bottom:34px;left:-13px;background:#145bcc;color:white;border:2px solid white;padding:2px 6px;font:600 13px system-ui;border-radius:15px}.gps63 span:after{content:"";position:absolute;top:100%;left:14px;width:2px;height:29px;background:#145bcc}.nearInfo{padding:10px 8px;font-size:14px;color:#355451;line-height:1.42}
+#modal #offers63{display:block;background:#e5f7ea;color:#07543f;border-radius:16px;padding:12px 16px;text-decoration:none;font-size:15px;line-height:1.5}
+#offers63 small{display:block;color:#385751}
 </style>
 <header><canvas id="mobileSky" width="900" height="160" aria-hidden="true"></canvas>
-<svg class="wordmark" viewBox="0 0 242 40" role="img" aria-label="НУЖНИК-63">
-<g transform="translate(6 13) skewX(-11)" stroke="white" fill="none" stroke-width="3.6" stroke-linejoin="bevel">
-<path d="M0 0v16M0 8h19M19 0v16M25 0l8 9h12M46 0v11q0 4-5 4H26M52 0l9 8-9 8M61 8h15M69 0v16M86 0L76 8l10 8M92 0v16M92 8h18M110 0v16M117 0v15l19-14v15M143 0v16M143 8h10l10 8M171 8h10M206 1h-13q-5 0-5 5v5q0 4 5 4h9q5 0 5-4t-5-4h-13M213 1h13q5 0 5 3.5T226 8h-9 9q5 0 5 3.5t-5 3.5h-13"/>
-</g><path fill="white" d="M146 23Q173 3 227 3Q181 5 156 22Z"/></svg><nav id="tabs" aria-label="Режим карты"></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
+<div class="brand63">Нужник <b>63</b></div><nav id="tabs" aria-label="Режим карты"></nav><div class="row"><button class="saved" onclick="library()" aria-label="Мои места">♡ <span>Мои места</span></button><button class="primary add" aria-label="Добавить место" onclick="addPlace()">＋ <span>Добавить</span></button><button class="sq" aria-label="Меню" onclick="menu()" data-i="menu"></button></div></header>
 <main><aside><div class="horizon"><canvas aria-hidden="true" id="sky"></canvas><h1>Самара</h1><small><time id="clock"></time> · UTC+4</small></div><div class="tools"><label class="search grow"><span data-i="search"></span><input id="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Название или адрес" aria-label="Поиск"></label><button class="sq" id="filters" aria-label="Фильтры" onclick="filterForm()" data-i="filter"></button></div><div id="instant" hidden></div><div class="category"><select id="kind" aria-label="Категория"></select><button id="wconly" onclick="category=category==='wc'?'':'wc';view=null;render()">Туалет указан</button></div><div class="chips"></div><div class="notice"></div><div class="heading row"><h2 id="count"></h2><select id="sort" aria-label="Сортировка"><option>Сначала лучшие</option><option>Ближе к центру</option><option>По проверке</option><option>По баллу данных</option><option>Мои оценки</option></select></div><div id="list"></div></aside>
 <div id="stage"><div id="map"></div><div id="badge"></div><div id="trip" hidden></div></div></main>
 <dialog id="modal" aria-labelledby="sheetTitle"></dialog><div id="toast" hidden></div>
@@ -1454,6 +1533,8 @@ function updateKinds(){
 }
 function drawRows(){
  list.innerHTML=points.slice(0,pageSize).map(row).join('')+(points.length>pageSize?'<button id="more" onclick="pageSize+=50;drawRows()">Показать ещё</button>':'')
+ if(radius)list.insertAdjacentHTML('afterbegin','<div class="nearInfo">В радиусе '+(radius===500?'500 м':radius/1000+' км')+' · по прямой<br>Только места с указанным туалетом. Часы и вход уточняйте.</div>')
+ if(radius&&!points.length){list.innerHTML='<div class="nearInfo">В радиусе '+(radius===500?'500 м':radius/1000+' км')+' подходящих мест нет.</div><button onclick="rangeMenu()">Изменить радиус</button> <button onclick="leaveNear()">Весь город</button> <button onclick="reset()">Сбросить фильтры</button>';return}
  if(!points.length)list.innerHTML='<p>Совпадений нет</p><button onclick="reset()">Сбросить</button>'
 }
 
@@ -1493,7 +1574,17 @@ const get=id=>{const p=seed.find(p=>p.id===id)||db.queue.find(p=>p.id===id);retu
 const reason=p=>p.best?'Бесплатно'+(p.mgn?' · Доступно МГН':''):''
 const usable=p=>!p.closed&&p.open!==false
 const byBest=(a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(usable(b))-Number(usable(a))||Number(known(b))-Number(known(a))||dist(a)-dist(b)||a.id.localeCompare(b.id)
+const cosmo63=seed.find(p=>p.id==='way966254440')
+cosmo63.hours='10:00-23:00'
+cosmo63.week=Array.from({length:7},(_,i)=>[600+1440*i,1380+1440*i])
+let radius=0,gpsRequest=0
+function nearRank(p){
+ if(p.access==='Свободно')return 0
+ if(p.access==='С покупкой'||p.access==='Клиентам'||p.access==='Платно')return 2
+ return 1
+}
 function compare(a,b){
+ if(radius&&sort.selectedIndex===0)return nearRank(a)-nearRank(b)||dist(a)-dist(b)||a.id.localeCompare(b.id)
  if(sort.selectedIndex===3)return b.score-a.score||byBest(a,b)
  if(sort.selectedIndex===4)return b.personal-a.personal||byBest(a,b)
  if(sort.selectedIndex===1)return Number(usable(b))-Number(usable(a))||dist(a)-dist(b)||a.id.localeCompare(b.id)
@@ -1504,7 +1595,7 @@ function test(p,k){return k==='free'?p.access==='Свободно':k==='open'?p.
 const normalized=value=>value.toLowerCase().replaceAll('ё','е').trim()
 function matches(p){return inCategory(p)&&normalized(p.name+' '+p.address+' '+p.type+' '+(p.alias||'')).includes(normalized(query.value))&&Object.keys(filters).every(k=>!filters[k]||test(p,k))}
 function switchTo(i){mode=i;placing=null;render()}
-function reset(){category='';filters={};query.value='';view=null;render()}
+function reset(){gpsRequest++;category='';filters={};query.value='';view=null;render()}
 function state(p){
  if(p.venue&&!p.closed)return '<span class="state venue">'+(p.wc?'WC · Вход уточните':'WC не подтверждён')+'</span>'
  const c=p.closed?'#ff9b94':({'Свободно':'#79e5c4','С покупкой':'#ffce87','Клиентам':'#b4d2ff','Платно':'#ffa598','Уточнить':'#c3d0df'}[p.access]||'#fff')
@@ -1521,17 +1612,21 @@ function render(){
  map.querySelector('.empty')?.remove()
  updateKinds()
  $('#wconly').setAttribute('aria-pressed',category==='wc')
- points=all().filter(matches).sort(compare)
+ points=all().filter(p=>!radius||known(p)&&usable(p)&&dist(p)<=radius).filter(matches).sort(compare)
+ sort.options[0].text=radius?'Сначала бесплатные':'Сначала лучшие'
  $('main').className=mode===3?'wide':''
  $('#tabs').innerHTML=(phoneMode.matches?[0,3,1,2]:[0,1,2,3]).map(i=>`<button onclick="switchTo(${i})" aria-pressed="${mode===i}" class="${mode===i?'on':''}">${icon(['map','city','metro','list'][i])}${modes[i]}</button>`).join('')
  $('.chips').innerHTML=['free','open','mgn'].map(k=>`<button aria-pressed="${!!filters[k]}" class="${filters[k]?'on':''}" onclick="toggle('${k}')">${fields[k]}</button>`).join('')
  mobileFilters();suggest()
+ const chips=$('.chips')
+ chips.insertAdjacentHTML('afterbegin',radius?'<button id="near63" onclick="rangeMenu()">Рядом · '+(radius===500?'500 м':radius/1000+' км')+' ▾</button><button onclick="leaveNear()">Весь город</button>':'<button id="near63" onclick="locate()">Рядом со мной</button>')
+ if(chips.dataset.radius!==String(radius)){chips.scrollLeft=0;chips.dataset.radius=radius}
  const selected=Object.keys(filters).filter(k=>filters[k])
  $('#filters').classList.toggle('on',!!selected.length)
  $('.notice').innerHTML=selected.length?`<span>${selected.map(k=>fields[k]).join(' · ')}</span><button onclick="reset()">Сбросить</button>`:`<button onclick="legend()">★ Лучшие · Бесплатный вход ⓘ</button><span>Самара</span>`
  $('.saved').innerHTML=(db.fav.length?'♥ '+db.fav.length:'♡')+' <span>Мои места</span>'
  $('#count').textContent='Места · '+points.length
- const selectionKey=JSON.stringify([category,filters,query.value,sort.selectedIndex])
+ const selectionKey=JSON.stringify([radius,category,filters,query.value,sort.selectedIndex])
  if(list.dataset.selection!==selectionKey){pageSize=50;list.scrollTop=0;list.dataset.selection=selectionKey}
  drawRows()
  $('#badge').textContent=['Самара','Условная 3D-схема','Схема','Список'][mode]
@@ -1539,9 +1634,9 @@ function render(){
  $('#trip').hidden=!placing
  if(placing)$('#trip').innerHTML='Укажите место на карте<button onclick="switchTo(mode)">Отмена</button>'
  if(reuse)leaf.refreshPoints();else if(mode===0)cleanup=scheme()
- if(mode===1)cleanup=drawCity(map,[...points].sort(byBest),card)
+ if(mode===1)cleanup=drawCity(map,[...points].sort(radius?compare:byBest),card)
  if(mode===2)cleanup=drawMetro(map,points,card)
- if(!points.length&&mode!==3&&!placing)map.insertAdjacentHTML('beforeend','<button class="empty" onclick="reset()">Нет совпадений · Сбросить</button>')
+ if(!points.length&&mode!==3&&!placing)map.insertAdjacentHTML('beforeend','<button class="empty" onclick="radius?rangeMenu():reset()">Нет совпадений · Параметры</button>')
 }
 sort.onchange=()=>render()
 query.oninput=()=>{view=null;list.scrollTop=0;clearTimeout(searchTimer);searchTimer=setTimeout(render,140)}
@@ -1590,7 +1685,7 @@ function addPlace(){
     placing=(x,y)=>{
       let point
       try{point=queuePoint({...p,x,y})}catch{return toast('Выберите точку внутри схемы')}
-      placing=null;db.queue.push(point);save();focusPoint=point;reset()
+      placing=null;db.queue.push(point);save();focusPoint=point;radius=0;reset()
       if(storageOK)toast('Место добавлено в очередь')
     }
     render()
@@ -1620,7 +1715,7 @@ function importQueue(){
       if(ids.size>1000)return toast('В очереди поместится не более 1000 мест')
     }catch{return toast('Нужен файл очереди НУЖНИК-63 в формате JSON до 2 МБ')}
     if(!fresh.length)return toast('Новых мест нет')
-    db.queue.push(...fresh);placing=null;destination=null;save();reset()
+    db.queue.push(...fresh);radius=0;placing=null;destination=null;save();reset()
     if(storageOK)storageOK&&toast('Добавлено мест: '+fresh.length)
   }
   input.click()
@@ -1646,12 +1741,12 @@ function filterForm(){
  modal.querySelector('form').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target).keys()].map(k=>[k,true]));modal.close();view=null;render()}
 }
 function menu(){
- show('НУЖНИК-63 · v0.5.1',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Каталог на 26 декабря 2026 года. Даты проверок отдельных мест указаны при наличии. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
+ show('НУЖНИК-63 · v0.6',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Каталог на 26 декабря 2026 года. Даты проверок отдельных мест указаны при наличии. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
 }
 function library(){
  const rows=ids=>ids.map(get).filter(Boolean).map(row).join('')
- show('Мои места',`<h3>Избранное · ${db.fav.length}</h3>${db.fav.length?'<button class="primary" onclick="modal.close();category=String();filters={fav:true};query.value=\x27\x27;view=null;switchTo(0)">Показать на карте</button><div>'+rows(db.fav)+'</div>':'<p>Откройте место и нажмите «В избранное», чтобы быстро найти его здесь.</p>'}
- ${Object.keys(db.visits).length?'<button onclick="modal.close();category=String();filters={personal:true};sort.selectedIndex=4;query.value=String();switchTo(3)">Мои оценки · '+Object.keys(db.visits).length+'</button>':''}
+ show('Мои места',`<h3>Избранное · ${db.fav.length}</h3>${db.fav.length?'<button class="primary" onclick="modal.close();radius=0;category=String();filters={fav:true};query.value=\x27\x27;view=null;switchTo(0)">Показать на карте</button><div>'+rows(db.fav)+'</div>':'<p>Откройте место и нажмите «В избранное», чтобы быстро найти его здесь.</p>'}
+ ${Object.keys(db.visits).length?'<button onclick="modal.close();radius=0;category=String();filters={personal:true};sort.selectedIndex=4;query.value=String();switchTo(3)">Мои оценки · '+Object.keys(db.visits).length+'</button>':''}
  ${db.recent.length?'<h3>Недавно смотрели</h3><div>'+rows(db.recent)+'</div><button onclick="db.recent=[];save();library()">Очистить историю</button>':''}<small>${storageOK?'Хранится только в этом браузере.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
 }
 function mark(id,closed){
@@ -1663,7 +1758,7 @@ function favorite(id){
  db.fav=saved(id)?db.fav.filter(x=>x!==id):[id,...db.fav]
  save();render();card(id,false)
 }
-function centerOn(id){modal.close();if(!points.some(p=>p.id===id)){category='';filters={};query.value=''}focusPoint=get(id);switchTo(0)}
+function centerOn(id){modal.close();if(!points.some(p=>p.id===id)){radius=0;category='';filters={};query.value=''}focusPoint=get(id);switchTo(0)}
 async function sharePlace(id){
  const url=location.origin+location.pathname+'#'+id
  try{
@@ -1672,6 +1767,16 @@ async function sharePlace(id){
  if($('#share')){$('#share').classList.add('done');$('#share').textContent='Ссылка скопирована'}
  }catch(e){if(e.name!=='AbortError'&&$('#share'))$('#share').outerHTML='<input readonly onclick="this.select()" value="'+esc(url)+'">'}
 }
+function deal63(p){
+ const park=['node9983316311','node11227488588'].includes(p.id)
+ const cosmo=['node11204657718','way966254440'].includes(p.id)
+ if(!park&&!cosmo)return ''
+ const day=new Date(Date.now()+14400000).toISOString().slice(0,10)
+ const sale=cosmo&&day>='2026-12-29'&&day<='2027-01-13'
+ const url=park?'https://mallparkhouse.ru/news/':'https://cosmoport-s.ru/promotions/'
+ return '<a id="offers63" target="_blank" rel="noopener noreferrer" href="'+url+'"><b>'+(sale?'O’STIN · до 60% на одежду, обувь и аксессуары':park?'Парк Хаус · новости и акции':'Космопорт · акции магазинов')+' ↗</b><small>'+(sale?'По 13 января 2027 · условия на сайте ТЦ':'На официальном сайте ТЦ')+'</small></a>'
+}
+
 function card(id,remember=true){
  const keep=modal.open&&modal.dataset.place===id
  const moreOpen=keep&&modal.querySelector('.visitMore')?.open
@@ -1688,7 +1793,7 @@ function card(id,remember=true){
  <section>${state(p)} &nbsp; ${p.hours==='Уточнить'?'':esc(hoursText(p))+' · '}${status}<br>${features.join(' · ')||(p.limited?'Доступ для МГН ограничен':'Удобства не указаны')}${p.checked?'<br>Проверка в OSM · '+p.checked:''}</section>
  ${p.note?'<a target="_blank" rel="noopener" href="https://samara.mk.ru/social/2026/11/19/obshhestvennye-tualety-samary-gde-nayti-i-v-kakom-sostoyanii-nakhodyatsya.html">'+p.note+'</a>':''}
  <a class="route" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?rtext=%7E${p.lat}%2C${p.lon}&rtt=pd">Пешком в Яндекс Картах <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
- <div class="row"><button id="fav" class="grow" aria-pressed="${p.fav}" onclick="favorite('${id}')">${p.fav?'♥ Убрать':'♡ В избранное'}</button><button onclick="centerOn('${id}')">На карте</button></div>
+ ${deal63(p)}${p.id==='way966254440'?'<small><a target="_blank" rel="noopener" href="https://cosmoport-s.ru/">Часы ТЦ</a> · график магазинов может отличаться</small>':''}<div class="row"><button id="fav" class="grow" aria-pressed="${p.fav}" onclick="favorite('${id}')">${p.fav?'♥ Убрать':'♡ В избранное'}</button><button onclick="centerOn('${id}')">На карте</button></div>
  ${rateHTML(p)}
  ${!local&&p.venue?`<a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/51/samara/?ll=${p.lon}%2C${p.lat}&z=17&text=${encodeURIComponent(p.name+' Самара')}">Искать отзывы в Яндекс Картах ↗</a>`:''}
  ${!local&&location.protocol==='https:'?`<button id="share" onclick="sharePlace('${id}')">Поделиться местом</button>`:''}
@@ -1721,26 +1826,34 @@ function card(id,remember=true){
 
 }
 function nearby(ps){
- const rows=[...ps].sort(byBest)
+ const rows=[...ps].sort(radius?compare:byBest)
  show('Места рядом · '+ps.length,(ps.length>4&&mode===0?'<button id="closer" class="primary">Приблизить группу</button>':'')+'<div>'+rows.map(row).join('')+'</div>')
  if($('#closer'))$('#closer').onclick=()=>{modal.close();leaf.fitBounds(ps.map(q=>[q.lat,q.lon]),{padding:[50,75],maxZoom:19})}
 }
+function leaveNear(){
+ radius=0;sort.selectedIndex=0;reset()
+}
+function rangeMenu(){
+ show('Рядом со мной', [500,1000,2000,5000].map(r=>'<button onclick="setRange('+r+')">'+(r===radius?'✓ ':'')+(r<1000?r+' м':r/1000+' км')+'</button>').join('')+'<button onclick="modal.close();locate()">Обновить позицию</button><button onclick="modal.close();leaveNear()">Весь город</button>')
+}
+function setRange(r){
+ modal.close();radius=r;view=null;list.scrollTop=0;render()
+}
 function locate(){
  if(!navigator.geolocation)return toast('Геолокация недоступна')
+ const request=++gpsRequest
  toast('Определяю ваше местоположение')
  navigator.geolocation.getCurrentPosition(({coords})=>{
- me=[coords.latitude,coords.longitude];sort.options[1].text='Ближе ко мне';sort.selectedIndex=1;view=null;render()
- const p=points.find(p=>usable(p)&&known(p)&&dist(p)<25000)||points.find(usable)
- if(!p)return toast('Нет подходящих мест. Проверьте фильтры')
- if(dist(p)>25000)return toast('Вы далеко от Самары. Список отсортирован по расстоянию')
- leaf?.fitBounds([me,[p.lat,p.lon]],{padding:[65,90],maxZoom:16})
+ if(request!==gpsRequest)return
+ me=[coords.latitude,coords.longitude]
+ sort.options[1].text='Ближе ко мне';sort.selectedIndex=0
+ category='';filters={};query.value='';placing=null;focusPoint=null
+ mode=phoneMode.matches?3:0
  $('#toast').hidden=true
- card(p.id)
- },()=>toast('Не удалось получить координаты. Проверьте разрешение.'),{timeout:12000})
+ setRange(1000)
+ if(coords.accuracy>500)toast('Низкая точность GPS · погрешность '+Math.round(coords.accuracy)+' м')
+ },()=>{if(request===gpsRequest)toast('Нет доступа к GPS. Разрешите геолокацию или используйте поиск.')},{timeout:12000,enableHighAccuracy:true})
 }
-
-
-
 function scheme(){
  const el=document.createElement('div');el.style='position:absolute;inset:0;background:#e9e9df';map.append(el)
  const m=leaf=L.map(el,{zoomControl:false,minZoom:9,maxZoom:19,preferCanvas:true})
@@ -1753,9 +1866,11 @@ function scheme(){
  tiles.on('tileerror',()=>{$('#badge').textContent='Часть карты недоступна'})
  tiles.addTo(m)
  }else $('#badge').textContent='Самара · Основные дороги'
- let locationPin=null
+ let locationPin=null,ring=null
  function updateMe(){
- if(me&&!locationPin)locationPin=L.circleMarker(me,{radius:9,color:'white',fillColor:'#236cfc',fillOpacity:1}).addTo(m)
+ if(ring){ring.remove();ring=null}
+ if(radius)ring=L.circle(me,{radius,weight:2,color:'#08775e',fillOpacity:.04,interactive:false}).addTo(m)
+ if(me&&!locationPin)locationPin=L.marker(me,{icon:L.divIcon({className:'gps63',iconSize:[12,12],iconAnchor:[6,6],html:'<span>Вы</span>'}),interactive:false,keyboard:false,zIndexOffset:5000}).addTo(m)
  if(me)locationPin.setLatLng(me)
  }
  updateMe()
@@ -1763,7 +1878,7 @@ function scheme(){
  function markers(){
  group.clearLayers()
  const clusters=[],cells=new Map()
- for(const p of [...points].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(b.fav)-Number(a.fav)||byBest(a,b))){
+ for(const p of [...points].sort((a,b)=>radius?compare(a,b):Number(!!b.featured)-Number(!!a.featured)||Number(b.best)-Number(a.best)||Number(b.fav)-Number(a.fav)||byBest(a,b))){
  if(p.featured){
  const xy=m.latLngToContainerPoint([p.lat,p.lon]),below=xy.y<141
  const ax=xy.x>=0&&xy.x<=m.getSize().x?Math.min(123,Math.max(7,Math.min(xy.x-5,Math.max(65,xy.x+135-m.getSize().x)))):65
@@ -1796,7 +1911,8 @@ function scheme(){
  }
  }
  function fit(){
- if(points.length)m.fitBounds(points.map(p=>[p.lat,p.lon]),{paddingTopLeft:[45,65],paddingBottomRight:[62,93],maxZoom:16,animate:false})
+ if(radius){m.fitBounds(L.latLng(me).toBounds(radius*2),{padding:[24,30],maxZoom:17,animate:false});return}
+  if(points.length)m.fitBounds(points.map(p=>[p.lat,p.lon]),{paddingTopLeft:[45,65],paddingBottomRight:[62,93],maxZoom:16,animate:false})
  else m.setView([53.201,50.143],12)
  }
 
@@ -1825,51 +1941,6 @@ function scheme(){
  return ()=>{observeMap.disconnect();m.off('moveend');m.off('resize',markers);m.remove();leaf=null}
 }
 // Ночная сторона Земли. Неподвижная панорама для заголовка.
-function skyline(){
- const label=document.getElementById('clock')
- const tick=()=>label.textContent=new Date(Date.now()+14400000).toISOString().slice(11,16)
- tick();setInterval(tick,15000)
- const c=document.getElementById('sky'),ctx=c.getContext('2d')
- const W=c.width=900,H=c.height=246
- let seedValue=3921
- const rnd=()=>((seedValue=(1664525*seedValue+1013904223)>>>0)/4294967296)
- const grid=Float32Array.from({length:65536},rnd)
- const mix=(a,b,t)=>a+(b-a)*t
- function noise(x,y){
-  const i=Math.floor(x),j=Math.floor(y),k=(i+256*j)&65535
-  x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y)
-  return mix(mix(grid[k],grid[(k+1)&65535],x),mix(grid[(k+256)&65535],grid[(k+257)&65535],x),y)
- }
- const pixels=ctx.createImageData(W,H),v=pixels.data
- const edge=x=>68+.00033*(x-758)**2
- for(let x=0;x<W;x++)for(let y=0;y<H;y++){
-  const h=y-edge(x),a=Math.exp(-Math.abs(h)/13),b=Math.exp(-Math.abs(h)/3),j=4*(y*W+x)
-  const flare=Math.exp(-(((x-611)/95)**2)),light=.26+.74*flare
-  let r=3,g=5,blue=9
-  if(h>0){
-   const u=x+.3*y,w=Math.sqrt(h)*40
-   let f=0,amp=.48
-   for(let z=145;z>1;z*=.49){f+=noise((u+w*.38)/z,w/z)*amp;amp*=.54}
-   const cloud=Math.max(0,f-.415)*2.9
-   const dry=noise(u/55,w/85)
-   const lit=light*Math.exp(-h/80)
-   const glow=(cloud*(.5+rnd()*.55)+.12)*lit
-   r+=88*glow+6*dry;g+=128*glow+10*dry;blue+=155*glow+20*dry
-   const city=Math.max(0,.15-Math.abs(dry-.45))*Math.max(0,noise(u/23,w/29)-.47)*14
-   const lamp=city*(rnd()>.85?235:30)*Math.min(1,h/23)
-   r+=lamp;g+=lamp*.72;blue+=lamp*.36
-  }else if(rnd()<.0019){r=g=blue=30+155*rnd()}
-  const sun=Math.exp(-Math.hypot((x-611)*.7,y-edge(611))/28)
-  v[j]=r+light*(23*a+155*b)+sun*265
-  v[j+1]=g+light*(91*a+144*b)+sun*275
-  v[j+2]=blue+light*(190*a+165*b)+sun*255
-  v[j+3]=255
- }
- ctx.putImageData(pixels,0,0)
- document.getElementById('mobileSky').getContext('2d').drawImage(c,110,4,790,174,0,0,900,160)
-}
-skyline()
-
 const phoneMode=matchMedia('(max-width:800px),(max-width:1024px) and (max-height:520px) and (orientation:landscape)')
 const instant=$('#instant')
 function mobileFilters(){
