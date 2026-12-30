@@ -1,4 +1,4 @@
-<!-- НУЖНИК-63 v0.6 · 26.12.2026 -->
+<!-- НУЖНИК-63 v0.6.1 · 30.12.2026 -->
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1741,7 +1741,7 @@ function filterForm(){
  modal.querySelector('form').onsubmit=e=>{e.preventDefault();filters=Object.fromEntries([...new FormData(e.target).keys()].map(k=>[k,true]));modal.close();view=null;render()}
 }
 function menu(){
- show('НУЖНИК-63 · v0.6',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Каталог на 26 декабря 2026 года. Даты проверок отдельных мест указаны при наличии. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
+ show('НУЖНИК-63 · v0.6.1',`<button onclick="legend()">Как читать карту</button><button onclick="library()">Мои места</button><p>Названия улиц служат ориентирами. Стоимость и график могли измениться.</p><section>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Участники OpenStreetMap</a> · ODbL<br>Каталог на 26 декабря 2026 года. Даты проверок отдельных мест указаны при наличии. На местности не проверено. 3D и метро схематичны.</section><small>Метки, избранное и история хранятся только в этом браузере. В очереди ${db.queue.length}.</small><button onclick="exportQueue()">Скачать мои места в JSON</button><button onclick="importQueue()">Загрузить места из JSON</button>`)
 }
 function library(){
  const rows=ids=>ids.map(get).filter(Boolean).map(row).join('')
@@ -1750,6 +1750,7 @@ function library(){
  ${db.recent.length?'<h3>Недавно смотрели</h3><div>'+rows(db.recent)+'</div><button onclick="db.recent=[];save();library()">Очистить историю</button>':''}<small>${storageOK?'Хранится только в этом браузере.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
 }
 function mark(id,closed){
+ if(closed!==null&&get(id)?.paused)return
  if(closed===null)delete db.edits[id]
  else db.edits[id]={closed,localDate:today()}
  save();render();card(id,false)
@@ -1798,9 +1799,9 @@ function card(id,remember=true){
  ${!local&&p.venue?`<a target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/51/samara/?ll=${p.lon}%2C${p.lat}&z=17&text=${encodeURIComponent(p.name+' Самара')}">Искать отзывы в Яндекс Картах ↗</a>`:''}
  ${!local&&location.protocol==='https:'?`<button id="share" onclick="sharePlace('${id}')">Поделиться местом</button>`:''}
  <small>${local?"":"Каталог · 26.12.2026<br>"}${local?'Народная метка на этом устройстве':p.paused?'<a target="_blank" rel="noopener" href="https://t.me/cincin_bar">Чин Чин · канал заведения</a> · <a target="_blank" rel="noopener" href="'+p.source+'">Здание в OpenStreetMap</a>':p.id==='cin-cin'?'<a target="_blank" rel="noopener" href="https://tomesto.ru/samara/places/cin-cin-sadovaya">Чин Чин Бистро</a> · <a target="_blank" rel="noopener" href="'+p.source+'">Здание в OpenStreetMap</a>':'Источник '+[p.source,...(p.extra||[])].map((s,i)=>'<a target="_blank" rel="noopener" href="'+s+'">OpenStreetMap '+(i+1)+'</a>').join(', ')}</small>
- <div class="row"><button class="grow" onclick="mark('${id}',false)">Работает</button><button class="grow" onclick="mark('${id}',true)">Закрыто</button></div>
+ ${p.paused?'<small>Приём гостей приостановлен. Отметки о работе временно недоступны.</small>':` <div class="row"><button class="grow" onclick="mark('${id}',false)">Работает</button><button class="grow" onclick="mark('${id}',true)">Закрыто</button></div>`}
  ${p.localDate?`<button onclick="mark('${id}',null)">Снять отметку от ${p.localDate}</button>`:''}
- <small>${storageOK?'Отметки видны только на этом устройстве. Статус закрытия действует до полуночи по Самаре.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
+ <small>${storageOK?p.paused?'Личные данные хранятся на этом устройстве.':'Только ваша личная отметка «Закрыто» действует до полуночи по Самаре.':'Хранилище недоступно. Изменения только до перезагрузки.'}</small>`)
  modal.dataset.place=id
  if(phoneMode.matches){
  const stack=modal.querySelector('.stack'),actions=stack.querySelector('#fav').parentElement
